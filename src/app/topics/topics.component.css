@@ -17,7 +17,7 @@
   align-items: center;
   gap: 8px;
   min-height: 32px;
-  margin: -6px 0 9px;
+  margin: 0 0 8px;
   color: #e8d9fd;
   font-size: .8125rem;
   font-weight: 650;
@@ -306,6 +306,8 @@
 .topic-chart {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  column-gap: 3px;
   margin: 11px 0 0;
   padding: 0;
   list-style: none;
@@ -488,6 +490,7 @@
 
 .topic-source-copy {
   display: grid;
+  min-width: 0;
   line-height: 1.35;
 }
 
@@ -644,7 +647,7 @@
 
   .topic-post-header {
     flex-wrap: wrap;
-    gap: 3px 10px;
+    gap: 8px 10px;
   }
 
   .topic-post-actions {

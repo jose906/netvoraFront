@@ -11,7 +11,7 @@
     <div class="topic-hero-actions">
       <div class="hero-category-switch">
         <label class="topic-picker-label" for="topic-picker-input">{{ topicId ? 'Cambiar tópico' : 'Buscar tópico' }}</label>
-        <mat-form-field appearance="outline" class="topic-picker">
+        <mat-form-field appearance="outline" class="topic-picker" subscriptSizing="dynamic">
           <i matIconPrefix class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
           <input #topicInput matInput id="topic-picker-input"
             placeholder="Buscar por nombre"

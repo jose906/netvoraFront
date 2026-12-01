@@ -3,6 +3,7 @@
 }
 
 .home-page {
+  gap: clamp(16px, 2.1cqi, 24px);
   color: var(--topic-ink);
   font-family: var(--theme-font);
 }
@@ -101,7 +102,7 @@
 
 .summary-grid, .overview-grid, .details-grid, .detail-aside {
   display: grid;
-  gap: 14px;
+  gap: clamp(14px, 2cqi, 22px);
   min-width: 0;
 }
 
@@ -167,6 +168,7 @@
   margin-top: 4px;
   font-size: clamp(1.45rem, 2.8cqi, 2rem);
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -.035em;
 }
 
@@ -284,7 +286,7 @@
 .panel-heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
 }
@@ -311,7 +313,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   gap: 18px;
-  align-items: stretch;
+  align-items: start;
   margin-top: 16px;
 }
 
@@ -355,6 +357,8 @@
 }
 
 .activity-volume, .activity-date {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: .75rem;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -405,6 +409,8 @@
   align-items: center;
   gap: 6px;
   color: var(--topic-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .day-topics a strong, .topic-summary strong, .change-copy strong, .entity-label strong {
@@ -623,7 +629,7 @@
   .summary-card {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    min-height: 105px;
+    min-height: 89px;
     gap: 6px;
   }
 
@@ -659,7 +665,7 @@
   .summary-card {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    min-height: 68px;
+    min-height: 60px;
     gap: 10px;
   }
 

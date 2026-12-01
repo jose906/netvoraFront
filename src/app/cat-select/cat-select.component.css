@@ -72,10 +72,12 @@
   align-items: center;
   gap: 5px;
 
-  width: 100%;
+  max-width: var(--theme-page-width);
   min-width: 0;
+  margin-inline: auto;
 
-  padding: 12px 32px;
+  padding: 12px max(var(--theme-page-gutter), env(safe-area-inset-right))
+    12px max(var(--theme-page-gutter), env(safe-area-inset-left));
 
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -131,8 +133,6 @@
 
 .page {
   min-width: 0;
-  min-height: 100vh;
-
 
   container-type: inline-size;
   container-name: netvora-admin;
@@ -470,7 +470,7 @@
   flex-direction: column;
   align-items: center;
 
-  padding: 65px 24px;
+  padding: clamp(24px, 4cqi, 40px) 16px;
 
   text-align: center;
 
@@ -1211,11 +1211,8 @@
 }
 
 @media (max-width: 600px) {
-
-
-
   .menu-items {
-    padding: 10px 16px;
+    padding-block: 10px;
   }
 }
 

@@ -7,18 +7,20 @@
 
 .nv-summary-panel {
   display: grid;
-  gap: .65rem;
-  margin-block: .85rem 1rem;
-  padding: clamp(.85rem, 2vw, 1.3rem);
-  border: 1px solid var(--theme-line);
-  border-radius: var(--theme-radius-card);
-  background: var(--theme-surface);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-block: clamp(12px, 1.5vw, 20px);
+  border-block: 1px solid var(--theme-line);
 }
 
 .nv-summary-heading {
   display: flex;
   align-items: center;
   gap: .65rem;
+}
+
+.nv-summary-heading > div {
+  min-inline-size: 0;
 }
 
 .nv-summary-icon {
@@ -104,6 +106,10 @@ time { font-variant-numeric: tabular-nums; }
 .nv-summary-article + .nv-summary-article { border-top: 1px solid var(--theme-line); padding-block-start: .8rem; }
 .nv-summary-article a { justify-self: start; }
 .nv-summary-feedback { color: var(--theme-danger); }
+
+@media (pointer: coarse) {
+  .nv-summary-action, .nv-summary-generate { min-block-size: 44px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .fa-spin { animation: none; }

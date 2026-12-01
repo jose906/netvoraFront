@@ -190,22 +190,22 @@
 }
 
 .nv-dashboard-page :is(.chart-wrap--main, .explore-timeline-chart) {
-  height: clamp(320px, 46vw, 425px);
-  min-height: 320px;
+  height: clamp(250px, 42cqi, 390px);
+  min-height: 0;
 }
 
 .nv-dashboard-page :is(.chart-wrap--analysis, .explore-small-chart) {
-  height: clamp(320px, 39vw, 380px);
-  min-height: 320px;
+  height: clamp(220px, 35cqi, 320px);
+  min-height: 0;
 }
 
 .nv-dashboard-page :is(.chart-wrap--large, .media-chart, .chart-wrap--media, .chart-wrap--accounts) {
-  height: clamp(370px, 44vw, 440px);
-  min-height: 370px;
+  height: clamp(290px, 40cqi, 400px);
+  min-height: 0;
 }
 
 .nv-dashboard-page .replies-chart-visual {
-  height: clamp(255px, 34vw, 315px);
+  height: clamp(220px, 31cqi, 290px);
 }
 
 .nv-dashboard-page :is(.replies-bar, .entity-progress, .share-progress, .account-share-progress) {
@@ -305,15 +305,34 @@
   overflow-wrap: anywhere;
 }
 
-.breakdown-dashboard .section-block {
-  margin-bottom: clamp(22px, 3vw, 36px);
+.nv-dashboard-page.breakdown-dashboard .section-block {
+  margin-bottom: clamp(22px, 3cqi, 32px);
 }
 
-.breakdown-dashboard .card-head,
-.breakdown-dashboard .activity-chart-header {
+.nv-dashboard-page.breakdown-dashboard .section-block:last-child {
+  margin-bottom: 0;
+}
+
+.breakdown-dashboard :is(.section-heading, .card-head, .activity-chart-header, .replies-chart-header) {
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
+  gap: 8px 16px;
+}
+
+.breakdown-dashboard :is(.card-actions, .overview-chart-actions) {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.nv-dashboard-page.breakdown-dashboard .empty-state {
+  min-height: 0;
+  padding: 16px 12px;
+  overflow-wrap: anywhere;
+}
+
+.nv-dashboard-page.breakdown-dashboard :is(.chart-wrap, .media-chart, .wordcloud-body, .replies-chart-visual) {
+  max-width: 100%;
 }
 
 .breakdown-dashboard .card-title {
@@ -353,13 +372,14 @@
 
 @container stats-breakdown (max-width: 345px) {
   .nv-dashboard-page.breakdown-dashboard .metrics-grid {
-    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
 
-  .breakdown-dashboard .header-actions {
-    flex-direction: column;
+  .nv-dashboard-page.breakdown-dashboard .metrics-grid .metric-card {
+    padding: 10px;
   }
+
+  .breakdown-dashboard .metric-top { gap: 6px; }
 }
 
 @container stats-breakdown (max-width: 510px) {

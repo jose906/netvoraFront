@@ -35,6 +35,7 @@
   --theme-shadow-raised: 0 12px 32px rgb(23 33 54 / 12%);
   --theme-page-width: 1440px;
   --theme-page-gutter: clamp(16px, 3vw, 36px);
+  --theme-page-bottom: clamp(24px, 3vw, 40px);
   --theme-title-size: clamp(26px, 2.8vw, 34px);
 }
 
@@ -68,32 +69,19 @@ input[type="checkbox"], input[type="radio"] {
   max-width: var(--theme-page-width);
   min-width: 0;
   margin-inline: auto;
-  padding: clamp(20px, 2.5vw, 32px) var(--theme-page-gutter) 48px;
+  padding: clamp(20px, 2.5vw, 32px) var(--theme-page-gutter) var(--theme-page-bottom);
 }
 
 @media (max-width: 900px) {
   .nv-page {
     padding-top: 18px;
-    padding-bottom: 32px;
   }
-}
-
-.nv-page-toolbar {
-  padding-bottom: 0;
 }
 
 .nv-dashboard-page {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-}
-
-.nv-section {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: var(--theme-page-width);
-  margin-inline: auto;
-  padding: 8px var(--theme-page-gutter) 36px;
 }
 
 .nv-button {
@@ -274,9 +262,12 @@ span.nv-loading-state {
 :root :is(.nv-page .nv-page-heading, .nv-entry-heading) {
   min-width: 0;
   padding: clamp(16px, 2.6vw, 30px);
-  margin-bottom: 16px;
   box-shadow: none;
   flex-wrap: wrap;
+}
+
+:root .nv-page .nv-page-heading {
+  margin-block-end: 16px;
 }
 
 :root :is(.nv-page .nv-page-heading, .nv-entry-heading) h1 {
@@ -541,8 +532,8 @@ span.nv-loading-state {
 .nv-filter-grid {
   display: grid;
   grid-template-columns: minmax(214px, 1fr) minmax(132px, .75fr) minmax(170px, 1.25fr) auto;
-  align-items: center;
-  gap: 10px;
+  align-items: end;
+  gap: 12px;
 }
 
 .nv-filter-grid > mat-form-field {
@@ -572,7 +563,8 @@ span.nv-loading-state {
   display: flex;
   align-items: center;
   justify-content: end;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .nv-filter-panel .nv-filter-actions .btn {
@@ -716,8 +708,7 @@ span.nv-loading-state {
     --theme-page-gutter: clamp(12px, 3.5vw, 24px);
   }
 
-  .nv-page,
-  .nv-section {
+  .nv-page {
     padding-left: max(var(--theme-page-gutter), env(safe-area-inset-left));
     padding-right: max(var(--theme-page-gutter), env(safe-area-inset-right));
   }
@@ -729,7 +720,7 @@ span.nv-loading-state {
     white-space: normal;
   }
 
-  :is(.nv-page, .nv-section) :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  .nv-page :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
     min-width: 0;
     max-width: 100%;
     font-size: 16px;
@@ -761,7 +752,6 @@ span.nv-loading-state {
 :root :is(
   .nv-quiet-surface,
   .nv-filter-panel,
-  .nv-summary-panel,
   .nv-page .nv-feed-heading .signal-pulse,
   .signal-pulse,
   .filters,
@@ -877,8 +867,8 @@ span.nv-loading-state {
 }
 
 /* Paneles que antes eran cajas: alineados al borde del contenido */
-:root .nv-summary-panel,
-:root .nv-page :is(.topic-surface, .sources-panel, .section-card, .panel, .crm-panel, .radar-card) {
+:root :is(.topic-detail, .topic-catalog) .topic-surface,
+:root .nv-page :is(.sources-panel, .section-card, .panel, .crm-panel) {
   padding-inline: 0 !important;
 }
 
@@ -941,11 +931,6 @@ span.nv-loading-state {
 .nv-loading-state {
   border: 0;
   background: transparent;
-}
-
-/* Estados vacíos centrados, sin caja */
-:root .empty-state {
-  padding-block: 48px !important;
 }
 
 /* Inputs de filtros: relleno suave, sin borde duro */

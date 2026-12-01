@@ -4,7 +4,7 @@
 
 ========================================================= -->
 
-<div class="dashboard-toolbar nv-page nv-page-toolbar">
+<main class="statistics-page nv-page" aria-labelledby="statistics-title">
 
   <!-- =====================================================
 
@@ -18,14 +18,7 @@
 
     <div class="toolbar-title">
       <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
-
-
-      <div class="toolbar-title-row">
-
-        <h1>{{ selectedCategoria || 'Estadísticas' }}</h1>
-
-      </div>
-
+      <h1 id="statistics-title">{{ selectedCategoria || 'Estadísticas' }}</h1>
     </div>
 
     <!-- ACCIONES DERECHA -->
@@ -43,6 +36,7 @@
 
         class="toolbar-filter-button nv-banner-action"
         aria-label="Filtros"
+        [attr.aria-controls]="filtersOpen ? 'statistics-filters' : null"
         [attr.aria-expanded]="filtersOpen"
 
         [class.is-active]="filtersOpen"
@@ -111,94 +105,6 @@
 
   <!-- =====================================================
 
-       NAVEGACIÓN DE CATEGORÍAS
-
-  ====================================================== -->
-
-  <nav class="category-navigation" aria-label="Vistas de estadísticas">
-    <button *ngFor="let view of views" type="button" class="category-tab"
-      [class.is-active]="selectedComponent === view.id"
-      [attr.aria-pressed]="selectedComponent === view.id"
-      (click)="selectedComponent !== view.id && goToView(view.id, view.title ?? view.label, view.type)">
-      <mat-icon aria-hidden="true">{{ view.icon }}</mat-icon>
-      <span>{{ view.label }}</span>
-    </button>
-  </nav>
-
-  <!-- =====================================================
-
-       RESUMEN DE FILTROS APLICADOS
-
-  ====================================================== -->
-
-  <div class="filter-context">
-
-    <div class="filter-context-left" role="group" aria-label="Filtros aplicados">
-
-      <div class="context-chip">
-
-        <mat-icon>calendar_today</mat-icon>
-
-        <span *ngIf="appliedStartDate as start; else noPeriod">
-          {{ start | date:'dd/MM/yyyy' }}<ng-container *ngIf="appliedEndDate as end"> al {{ end | date:'dd/MM/yyyy' }}</ng-container>
-        </span>
-        <ng-template #noPeriod><span>Selecciona un período</span></ng-template>
-
-      </div>
-
-      <div class="context-chip">
-
-        <mat-icon>alternate_email</mat-icon>
-
-        <span *ngIf="appliedSelectedUsers.length === 0">
-
-          Todas las cuentas
-
-        </span>
-
-        <span *ngIf="appliedSelectedUsers.length === 1">
-
-          1 cuenta
-
-        </span>
-
-        <span *ngIf="appliedSelectedUsers.length > 1">
-
-          {{ appliedSelectedUsers.length }} cuentas
-
-        </span>
-
-      </div>
-
-      <div class="context-chip" *ngIf="appliedSelectedTopics.length as count">
-        <mat-icon aria-hidden="true">topic</mat-icon>
-        <span>{{ count }} {{ count === 1 ? 'tópico seleccionado' : 'tópicos seleccionados' }}</span>
-      </div>
-
-      <div class="context-chip context-chip--search" *ngIf="appliedSearchText">
-        <mat-icon aria-hidden="true">search</mat-icon>
-        <span [title]="appliedSearchText">“{{ appliedSearchText }}”</span>
-      </div>
-    </div>
-
-    <div class="stats-quick-actions" role="group" aria-label="Acciones rápidas">
-      <button type="button" (click)="applyPreset(7)">7 días</button>
-      <button type="button" (click)="applyPreset(30)">30 días</button>
-      <button *ngIf="appliedSelectedUsers.length" type="button" (click)="removeAppliedFilter('accounts')">Quitar cuentas</button>
-      <button *ngIf="appliedSelectedTopics.length" type="button" (click)="removeAppliedFilter('topics')">Quitar tópicos</button>
-      <button *ngIf="appliedSearchText" type="button" (click)="removeAppliedFilter('search')">Quitar búsqueda</button>
-      <button *ngIf="appliedEntity" type="button" (click)="removeAppliedFilter('entity')">Quitar mención a {{ appliedEntity }}</button>
-      <button type="button" [attr.aria-expanded]="radarFormOpen" (click)="radarFormOpen = !radarFormOpen">Seguir conversación</button>
-      <form *ngIf="radarFormOpen" class="stats-quick-actions" (ngSubmit)="saveRadarWatch()">
-        <input name="radarName" [(ngModel)]="radarName" aria-label="Nombre del seguimiento" placeholder="Nombre del seguimiento" maxlength="120">
-        <button type="submit" [disabled]="radarSaving || !radarName.trim() || !users.length">Guardar seguimiento</button>
-        <span *ngIf="radarMessage" role="alert" class="nv-error-state">{{ radarMessage }}</span>
-      </form>
-    </div>
-  </div>
-
-  <!-- =====================================================
-
        PANEL DESPLEGABLE DE FILTROS
 
   ====================================================== -->
@@ -206,6 +112,7 @@
   <div
 
     class="filters-panel"
+    id="statistics-filters"
 
     *ngIf="filtersOpen">
 
@@ -249,6 +156,7 @@
       <mat-form-field
 
         appearance="outline"
+        subscriptSizing="dynamic"
 
         class="filter-item filter-item--date">
 
@@ -293,6 +201,7 @@
       <mat-form-field
 
         appearance="outline"
+        subscriptSizing="dynamic"
 
         class="filter-item">
 
@@ -327,7 +236,7 @@
       </mat-form-field>
 
       <!-- TÓPICOS: SELECCIÓN MÚLTIPLE -->
-    <mat-form-field appearance="outline" class="filter-item">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-item">
       <mat-label>Tópicos</mat-label>
       <mat-icon matPrefix>topic</mat-icon>
       <mat-select
@@ -358,6 +267,7 @@
       <mat-form-field
 
         appearance="outline"
+        subscriptSizing="dynamic"
 
         class="filter-item">
 
@@ -447,7 +357,93 @@
 
   </div>
 
-</div>
+  <!-- =====================================================
+
+       NAVEGACIÓN DE CATEGORÍAS
+
+  ====================================================== -->
+
+  <nav class="category-navigation" aria-label="Vistas de estadísticas">
+    <button *ngFor="let view of views" type="button" class="category-tab"
+      [class.is-active]="selectedComponent === view.id"
+      [attr.aria-pressed]="selectedComponent === view.id"
+      (click)="selectedComponent !== view.id && goToView(view.id, view.title ?? view.label, view.type)">
+      <mat-icon aria-hidden="true">{{ view.icon }}</mat-icon>
+      <span>{{ view.label }}</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================
+
+       RESUMEN DE FILTROS APLICADOS
+
+  ====================================================== -->
+
+  <div class="filter-context">
+
+    <div class="filter-context-left" role="group" aria-label="Filtros aplicados">
+
+      <div class="context-chip">
+
+        <mat-icon>calendar_today</mat-icon>
+
+        <span *ngIf="appliedStartDate as start; else noPeriod">
+          {{ start | date:'dd/MM/yyyy' }}<ng-container *ngIf="appliedEndDate as end"> al {{ end | date:'dd/MM/yyyy' }}</ng-container>
+        </span>
+        <ng-template #noPeriod><span>Selecciona un período</span></ng-template>
+
+      </div>
+
+      <div class="context-chip">
+
+        <mat-icon>alternate_email</mat-icon>
+
+        <span *ngIf="appliedSelectedUsers.length === 0">
+
+          Todas las cuentas
+
+        </span>
+
+        <span *ngIf="appliedSelectedUsers.length === 1">
+
+          1 cuenta
+
+        </span>
+
+        <span *ngIf="appliedSelectedUsers.length > 1">
+
+          {{ appliedSelectedUsers.length }} cuentas
+
+        </span>
+
+      </div>
+
+      <div class="context-chip" *ngIf="appliedSelectedTopics.length as count">
+        <mat-icon aria-hidden="true">topic</mat-icon>
+        <span>{{ count }} {{ count === 1 ? 'tópico seleccionado' : 'tópicos seleccionados' }}</span>
+      </div>
+
+      <div class="context-chip context-chip--search" *ngIf="appliedSearchText">
+        <mat-icon aria-hidden="true">search</mat-icon>
+        <span [title]="appliedSearchText">“{{ appliedSearchText }}”</span>
+      </div>
+    </div>
+
+    <div class="stats-quick-actions" role="group" aria-label="Acciones rápidas">
+      <button type="button" (click)="applyPreset(7)">7 días</button>
+      <button type="button" (click)="applyPreset(30)">30 días</button>
+      <button *ngIf="appliedSelectedUsers.length" type="button" (click)="removeAppliedFilter('accounts')">Quitar cuentas</button>
+      <button *ngIf="appliedSelectedTopics.length" type="button" (click)="removeAppliedFilter('topics')">Quitar tópicos</button>
+      <button *ngIf="appliedSearchText" type="button" (click)="removeAppliedFilter('search')">Quitar búsqueda</button>
+      <button *ngIf="appliedEntity" type="button" (click)="removeAppliedFilter('entity')">Quitar mención a {{ appliedEntity }}</button>
+      <button type="button" [attr.aria-expanded]="radarFormOpen" (click)="radarFormOpen = !radarFormOpen">Seguir conversación</button>
+      <form *ngIf="radarFormOpen" class="stats-quick-actions stats-watch-form" (ngSubmit)="saveRadarWatch()">
+        <input name="radarName" [(ngModel)]="radarName" aria-label="Nombre del seguimiento" placeholder="Nombre del seguimiento" maxlength="120">
+        <button type="submit" [disabled]="radarSaving || !radarName.trim() || !users.length">Guardar seguimiento</button>
+        <span *ngIf="radarMessage" role="alert" class="nv-error-state stats-watch-error">{{ radarMessage }}</span>
+      </form>
+    </div>
+  </div>
 
 <!-- =========================================================
 
@@ -455,13 +451,11 @@
 
 ========================================================= -->
 
-<nav class="statistics-section-nav nv-page" aria-label="Secciones de estadísticas">
+<nav class="statistics-section-nav" aria-label="Secciones de estadísticas">
   <button *ngFor="let section of visibleSections" type="button" (click)="showSection(section.id)">
     {{ section.label }}
   </button>
 </nav>
-
-<section class="chart-section nv-section">
 
   <div class="chart-container" #reportSource>
     <app-ai-summary *ngIf="summaryScope" [scope]="summaryScope"></app-ai-summary>
@@ -847,4 +841,4 @@
 
   </div>
 
-</section>
+</main>

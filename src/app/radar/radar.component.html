@@ -196,7 +196,8 @@
                 <span>Publicaciones</span><span>Referencia habitual</span>
               </div>
               <div id="radar-activity-data" class="radar-activity-data">
-                <div *ngIf="!showActivityTable; else activityTable" class="radar-activity-grid" [style.--activity-columns]="recentActivity.length">
+                <div *ngIf="!showActivityTable; else activityTable" class="radar-activity-grid"
+                  [class.radar-activity-grid--week]="recentActivity.length <= 7" [style.--activity-columns]="recentActivity.length">
                   <button *ngFor="let entry of recentActivity" type="button" class="radar-activity-day"
                     [attr.aria-pressed]="entry.day === day" (click)="selectDay(entry.day)"
                     [attr.aria-label]="entry.day.observation_day + ': ' + entry.day.evidence.total + ' publicaciones, referencia ' + entry.day.evidence.baseline"

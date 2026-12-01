@@ -1,6 +1,5 @@
 .insights {
-  scroll-margin-top: 88px;
-  margin-block: 16px;
+  min-width: 0;
   color: var(--theme-text);
 }
 
@@ -54,7 +53,7 @@
 .insights-chart {
   position: relative;
   min-width: 0;
-  height: 250px;
+  height: clamp(190px, 32cqi, 250px);
   margin: 12px 0;
 }
 
@@ -130,7 +129,7 @@
 .heatmap td.heat-strong { color: #fff; }
 .heatmap td.heat-empty { background: #f5f6fa; color: #667085; }
 
-@media (max-width: 860px) {
+@container statistics (max-width: 700px) {
   .insights-grid { grid-template-columns: minmax(0, 1fr); }
 }
 

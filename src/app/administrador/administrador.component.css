@@ -38,6 +38,7 @@
 /* === ESTRUCTURA GENERAL ==================================================== */
 .admin-page {
   min-width: 0;
+  container: admin-page / inline-size;
 }
 
 .page-header {
@@ -136,7 +137,7 @@
 .panel-icon.emerald { color: #067b59; background: #e4f8ef; }
 .panel-heading h2, .panel-heading h3 {
   margin: 0; color: var(--nv-text-strong); font-size: 14.5px;
-  line-height: 1.35; font-weight: 770; letter-spacing: -.012em;
+  line-height: 1.35; font-weight: 770; letter-spacing: -.012em; overflow-wrap: anywhere;
 }
 .panel-heading p { margin: 4px 0 0; color: var(--nv-muted); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
 .panel-body { padding: 20px; }
@@ -154,6 +155,7 @@
 /* === FORMULARIOS ============================================================ */
 .field-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .create-user-panel .field-group + .field-group { margin-top: 16px; }
+.create-user-error { margin: 16px 0 0; }
 .field-group label {
   color: #47556a; font-size: 10.5px; line-height: 1.4;
   font-weight: 800; text-transform: uppercase; letter-spacing: .055em;
@@ -468,40 +470,37 @@ input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; opacit
 .admin-email-panel .form-actions .btn-primary { min-width: 175px; min-height: 45px; }
 
 /* === RESPONSIVE ============================================================= */
-@media (max-width: 1180px) {
+@container admin-page (max-width: 880px) {
   .admin-grid, .admin-system-grid { grid-template-columns: minmax(245px, 270px) minmax(0, 1fr); gap: 16px; }
   .panel-body { padding: 17px; }
   .panel-header { padding: 16px 17px; }
   .admin-table th:first-child, .admin-table td:first-child { padding-left: 16px; }
   .admin-table th:last-child, .admin-table td:last-child { padding-right: 16px; }
 }
-@media (max-width: 960px) {
+@container admin-page (max-width: 760px) {
   .admin-grid, .admin-system-grid { grid-template-columns: minmax(0, 1fr); }
   .admin-sidebar { position: static; }
   .admin-content { gap: 16px; }
   .create-user-panel .panel-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
   .create-user-panel .field-group + .field-group { margin-top: 0; }
-  .create-user-panel .form-actions, .create-user-panel .security-hint { grid-column: 1 / -1; margin-top: 0; }
-  .create-user-panel .form-actions { flex-direction: row; }
-  .create-user-panel .btn-full { flex: 1 1 0; }
+  .create-user-panel :is(.form-actions, .create-user-error, .security-hint) { grid-column: 1 / -1; margin-top: 0; }
+  .create-user-panel .form-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 680px) {
-
+@container admin-page (max-width: 580px) {
   .page-header { padding-bottom: 18px; }
   .page-status { display: none; }
   .admin-tabs { margin: 17px 0; gap: 5px; }
   .admin-tab { flex: 1 1 0; gap: 6px; padding: 9px 6px; min-height: 46px; font-size: 11px; }
   .admin-tab mat-icon { width: 17px; height: 17px; font-size: 17px; }
   .tab-count { min-width: 21px; padding: 3px 6px; font-size: 10px; }
-  .panel-header { min-height: 68px; padding: 15px; }
+  .panel-header { flex-wrap: wrap; min-height: 68px; padding: 15px; }
   .panel-body { padding: 15px; }
   .panel-heading p { font-size: 11px; }
   .panel-icon { flex-basis: 35px; width: 35px; height: 35px; }
   .panel-icon mat-icon { width: 19px; height: 19px; font-size: 19px; }
   .source-count { padding: 5px 8px; }
   .create-user-panel .panel-body { grid-template-columns: 1fr; gap: 14px; }
-  .create-user-panel .form-actions { flex-direction: column; }
-  .create-user-panel .btn-full { width: 100%; }
+  .create-user-panel .form-actions { grid-template-columns: minmax(0, 1fr); }
   .subscription-grid { grid-template-columns: 1fr; }
   .subscription-footer { align-items: stretch; flex-direction: column; }
   .subscription-footer .form-actions { width: 100%; margin: 0; }
@@ -525,8 +524,7 @@ input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; opacit
   .admin-email-panel .panel-body { padding: 16px; gap: 15px; }
   .admin-email-panel .form-actions .btn-primary { width: 100%; }
 }
-@media (max-width: 400px) {
-
+@container admin-page (max-width: 370px) {
   .page-icon { width: 42px; height: 42px; flex-basis: 42px; }
   .page-heading p { font-size: 11px; }
   .panel-heading h2, .panel-heading h3 { font-size: 13px; }
@@ -534,6 +532,9 @@ input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; opacit
   .search-actions .btn { flex: 1 1 100%; }
   .admin-tab { font-size: 10px; }
   .admin-email-panel .panel-heading p { font-size: 10px; }
+}
+@media (max-height: 680px) {
+  .admin-sidebar { position: static; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sk-avatar, .sk-info span, .sk-info small, .sk-chip { animation: none; }

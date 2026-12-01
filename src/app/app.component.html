@@ -1,16 +1,7 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-
-<div class="container" *ngIf="!esLogin()">
+<div class="app-shell" *ngIf="!esLogin(); else login">
   <app-menu></app-menu>
 
-  <div class="content">
+  <div class="content" #pageContent>
     <router-outlet></router-outlet>
   </div>
   <ng-container *ngIf="(sub$ | async) as st">
@@ -21,7 +12,8 @@
   </ng-container>
 </div>
 
-
-<div *ngIf="esLogin()" class="login-wrapper">
-  <router-outlet></router-outlet>
-</div>
+<ng-template #login>
+  <div class="login-wrapper">
+    <router-outlet></router-outlet>
+  </div>
+</ng-template>

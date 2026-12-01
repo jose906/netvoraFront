@@ -26,8 +26,8 @@
 
 .sidebar {
   box-sizing: border-box;
-  width: var(--sidebar-width);
-  height: 100dvh;
+  width: 100%;
+  height: 100%;
 
   display: flex;
   flex-direction: column;
@@ -101,6 +101,7 @@
 
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
 
   scrollbar-width: thin;
   scrollbar-color:
@@ -766,20 +767,24 @@ details[open] .chevron {
 ======================================================== */
 
 .footer-actions {
-  margin-top: 4px;
+  margin-top: 8px;
 
   display: grid;
 
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
-  gap: 5px;
+  gap: 6px;
 }
 
+.footer-actions > .nv-error-state {
+  grid-column: 1 / -1;
+  margin: 0;
+}
 
 .footer-action {
   min-width: 0;
 
-  height: 32px;
+  min-height: 34px;
 
   display: flex;
   align-items: center;
@@ -787,7 +792,7 @@ details[open] .chevron {
 
   gap: 6px;
 
-  padding: 0 8px;
+  padding: 5px 8px;
 
   border-radius: 8px;
 
@@ -875,8 +880,8 @@ details[open] .chevron {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: calc(7px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
-      7px max(12px, env(safe-area-inset-left));
+    padding: calc(7px + env(safe-area-inset-top)) max(var(--theme-page-gutter), env(safe-area-inset-right))
+      7px max(var(--theme-page-gutter), env(safe-area-inset-left));
     border-bottom: 1px solid var(--nv-border);
     background: var(--nv-sidebar);
   }
@@ -886,6 +891,7 @@ details[open] .chevron {
     inset: 0 auto 0 0;
     z-index: 1000;
     width: min(304px, calc(100% - 24px));
+    height: auto;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
     visibility: hidden;
     transform: translateX(-100%);
@@ -910,11 +916,6 @@ details[open] .chevron {
     inset: 0;
     z-index: 900;
     background: rgba(15, 23, 42, .48);
-  }
-
-  .sidebar-body {
-    min-height: 0;
-    overscroll-behavior-y: contain;
   }
 
   .menu-toggle {
@@ -970,15 +971,23 @@ details[open] .chevron {
   }
 
 
-  .footer-action {
-    height: 29px;
-  }
-
 }
 @media (max-width: 900px) {
   .menu li > a,
   .dropdown-trigger,
   .footer-action {
     min-height: 44px;
+  }
+}
+
+@media (max-height: 480px) {
+  .sidebar {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .sidebar-body {
+    flex: 0 0 auto;
+    overflow: visible;
   }
 }

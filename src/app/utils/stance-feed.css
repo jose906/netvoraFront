@@ -58,8 +58,6 @@
 
 .page {
   min-width: 0;
-  min-height: 100vh;
-
 
   container-type: inline-size;
   container-name: nv-explore netvora-entities;
@@ -589,7 +587,7 @@
 
 .entity-controls {
   min-width: 0;
-  margin-bottom: 32px;
+  margin-bottom: clamp(18px, 3cqi, 28px);
 }
 
 .filters {
@@ -813,7 +811,7 @@
   flex-direction: column;
   align-items: center;
 
-  padding: 70px 24px;
+  padding: clamp(24px, 4cqi, 40px) 16px;
   text-align: center;
 
   background: white;

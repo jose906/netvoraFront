@@ -62,7 +62,7 @@ a { color: var(--theme-primary-dark); overflow-wrap: anywhere; }
 .radar-content {
   display: grid;
   min-width: 0;
-  gap: 14px;
+  gap: var(--radar-space);
 }
 
 .radar-card {
@@ -247,13 +247,13 @@ button:hover:not(:disabled), button[aria-pressed="true"] {
 
 .radar-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
-  overflow-x: auto;
   border-top: 1px solid var(--radar-line);
 }
 
 .radar-tabs button {
-  flex: 1;
+  flex: 1 0 auto;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
@@ -426,7 +426,15 @@ button:hover:not(:disabled), button[aria-pressed="true"] {
   gap: 6px;
   margin-top: 10px;
   padding: 2px;
-  overflow-x: auto;
+}
+
+.radar-activity-grid--week {
+  grid-template-columns: repeat(var(--activity-columns, 7), minmax(0, 1fr));
+}
+
+.radar-activity-grid--week .radar-activity-day {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .radar-activity-day {
@@ -657,6 +665,12 @@ textarea { width: 100%; }
   .radar-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .radar-metric.volume { grid-column: 1 / -1; }
   .radar-pdf-button { width: 100%; }
+  .radar-tabs button { padding-inline: 8px; }
+  .radar-activity-grid--week { gap: 3px; }
+  .radar-activity-grid--week .radar-activity-day {
+    padding-inline: 1px;
+    font-size: .6875rem;
+  }
   .radar-chart-toolbar button,
   .radar-activity-table button { min-height: 44px; }
   .radar-activity-table :is(th, td) { overflow-wrap: anywhere; }

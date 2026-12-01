@@ -1,9 +1,9 @@
-import { Component, DestroyRef, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, DestroyRef, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 import { AuthzService } from './services/authz.service';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { SubscriptionStatusResponse, SuscriptionService } from '../app/services/suscription.service';
-import { EMPTY, Observable, catchError, from, switchMap } from 'rxjs';
+import { EMPTY, Observable, catchError, filter, from, map, pairwise, startWith, switchMap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 
@@ -13,6 +13,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit {
+
+  @ViewChild('pageContent') private pageContent?: ElementRef<HTMLElement>;
 
   sub$!: Observable<SubscriptionStatusResponse | null>;
 
@@ -27,6 +29,17 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map(event => this.pagePath(event.urlAfterRedirects)),
+      startWith(this.pagePath(this.router.url)),
+      pairwise(),
+      filter(([previous, current]) => previous !== current),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(() => {
+      this.pageContent?.nativeElement.scrollTo(0, 0);
+    });
+
     this.afAuth.authState.pipe(
       switchMap(user => {
         this.authz.reset();
@@ -49,6 +62,10 @@ export class AppComponent implements OnInit {
   }
 
   esLogin() {
-    return this.router.url.split(/[?#]/, 1)[0] === '/login';
+    return this.pagePath(this.router.url) === '/login';
+  }
+
+  private pagePath(url: string): string {
+    return url.split(/[?#]/, 1)[0];
   }
 }

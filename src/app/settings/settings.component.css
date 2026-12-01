@@ -46,10 +46,7 @@
 ========================================================= */
 
 .settings-page {
-
-
-
-  box-sizing: border-box;
+  container: settings-page / inline-size;
 }
 
 
@@ -521,19 +518,25 @@
    TABLE HEAD
 ========================================================= */
 
-.sources-head {
+.sources-head,
+.source-row {
   display: grid;
 
   grid-template-columns:
-    minmax(280px, 1.8fr)
-    minmax(110px, .55fr)
-    minmax(120px, .55fr)
+    minmax(0, 1.8fr)
+    minmax(85px, .55fr)
+    minmax(85px, .55fr)
     54px;
 
   align-items: center;
 
   gap: 16px;
+}
 
+.sources-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   padding:
     10px
     18px;
@@ -559,10 +562,12 @@
 ========================================================= */
 
 .sources-list {
-  max-height:
-    max(160px, calc(100dvh - 350px));
-
+  max-height: clamp(14rem, 55dvh, 36rem);
   overflow-y: auto;
+}
+
+.sources-list:focus-visible {
+  outline-offset: -2px;
 }
 
 
@@ -591,18 +596,6 @@
 ========================================================= */
 
 .source-row {
-  display: grid;
-
-  grid-template-columns:
-    minmax(280px, 1.8fr)
-    minmax(110px, .55fr)
-    minmax(120px, .55fr)
-    54px;
-
-  align-items: center;
-
-  gap: 16px;
-
   min-height: 68px;
 
   padding:
@@ -723,6 +716,10 @@
   text-overflow: ellipsis;
 
   white-space: nowrap;
+}
+
+.source-meta span:last-child {
+  flex-shrink: 0;
 }
 
 
@@ -955,8 +952,6 @@
 ========================================================= */
 
 .empty-state {
-  min-height: 300px;
-
   display: flex;
 
   flex-direction: column;
@@ -964,7 +959,7 @@
   align-items: center;
   justify-content: center;
 
-  padding: 35px;
+  padding: clamp(28px, 5cqi, 48px) 16px;
 
   box-sizing: border-box;
 
@@ -1122,6 +1117,16 @@
   visibility: visible;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .drawer-backdrop {
+    animation: none;
+  }
+
+  .source-drawer {
+    transition: none;
+  }
+}
+
 
 /* =========================================================
    DRAWER HEADER
@@ -1210,7 +1215,9 @@
 .drawer-body {
   flex: 1;
 
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
 
   padding:
     22px
@@ -2111,8 +2118,7 @@
    RESPONSIVE 950
 ========================================================= */
 
-@media
-(max-width: 950px) {
+@container settings-page (max-width: 710px) {
 
   .sources-toolbar {
     align-items: stretch;
@@ -2135,8 +2141,7 @@
    RESPONSIVE 760
 ========================================================= */
 
-@media
-(max-width: 760px) {
+@container settings-page (max-width: 620px) {
 
 
 
@@ -2154,9 +2159,14 @@
     display: none;
   }
 
+  .sources-list {
+    max-height: none;
+    overflow: visible;
+  }
+
   .source-row {
     grid-template-columns:
-      1fr
+      minmax(0, 1fr)
       auto;
 
     gap:
@@ -2183,13 +2193,6 @@
     align-self: center;
   }
 
-  .source-type {
-    grid-column:
-      1 / 2;
-
-    padding-left: 49px;
-  }
-
   .source-status {
     grid-column:
       2 / 3;
@@ -2214,8 +2217,7 @@
    RESPONSIVE 560
 ========================================================= */
 
-@media
-(max-width: 560px) {
+@container settings-page (max-width: 520px) {
 
   .heading-row h1 {
     font-size: var(--theme-title-size);
@@ -2240,21 +2242,12 @@
     display: grid;
 
     grid-template-columns:
-      repeat(2, 1fr);
+      repeat(2, minmax(0, 1fr));
   }
 
   .filter-button {
     justify-content: center;
-  }
-
-  .source-row {
-    grid-template-columns:
-      minmax(0,1fr)
-      auto;
-  }
-
-  .source-type {
-    padding-left: 0;
+    min-height: 38px;
   }
 
   .source-meta {
@@ -2264,6 +2257,10 @@
   .footer-help {
     display: none;
   }
+
+}
+
+@media (max-width: 560px) {
 
   .source-drawer {
     width: 100vw;

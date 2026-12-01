@@ -184,6 +184,7 @@
           #searchInput
           type="text"
           placeholder="Buscar por nombre, usuario o ID..."
+          aria-label="Buscar fuentes por nombre, usuario o ID"
           (input)="updateSearch(searchInput.value)"
         />
 
@@ -191,6 +192,7 @@
           *ngIf="searchText"
           type="button"
           class="clear-search"
+          aria-label="Limpiar búsqueda"
           (click)="clearSearch(searchInput)"
         >
           ×
@@ -247,26 +249,6 @@
 
 
     <!-- ===================================================
-         TABLE HEAD
-    ==================================================== -->
-
-    <div
-      class="sources-head"
-      *ngIf="
-        !cargando &&
-        filteredUsers().length
-      "
-    >
-
-      <span>Fuente</span>
-      <span>Tipo</span>
-      <span>Estado</span>
-      <span></span>
-
-    </div>
-
-
-    <!-- ===================================================
          LOADING
     ==================================================== -->
 
@@ -279,11 +261,21 @@
 
     <div
       class="sources-list"
+      role="region"
+      aria-label="Fuentes de monitoreo"
+      tabindex="0"
       *ngIf="
         !cargando &&
         filteredUsers().length
       "
     >
+
+      <div class="sources-head" aria-hidden="true">
+        <span>Fuente</span>
+        <span>Tipo</span>
+        <span>Estado</span>
+        <span></span>
+      </div>
 
       <article
         class="source-row"

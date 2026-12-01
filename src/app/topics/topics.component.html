@@ -94,7 +94,8 @@
 
         <mat-form-field appearance="outline">
           <mat-label>Medios</mat-label>
-          <mat-select [(ngModel)]="selectedUsers" name="selectedUsers" multiple>
+          <mat-select [(ngModel)]="selectedUsers" name="selectedUsers" multiple
+            (selectionChange)="useSelectedMediaForSummary()">
             <mat-option *ngFor="let user of users" [value]="user.idTweetUser.toString()">
               {{ user.TweetUser }}
             </mat-option>
@@ -120,6 +121,8 @@
         Ingresa fechas válidas en formato DD/MM/AAAA y revisa el orden del período.
       </p>
     </section>
+
+    <app-ai-summary *ngIf="summaryScope" [scope]="summaryScope" [autoGenerate]="true"></app-ai-summary>
 
     <section class="topic-surface topic-overview" aria-labelledby="overview-title">
       <div class="topic-overview-heading">
@@ -286,6 +289,7 @@
               Ver publicación original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
           </div>
+          <app-ai-summary [tweetid]="item.tweetid"></app-ai-summary>
 
           <dl *ngIf="item.Persona || item.Organizacion || item.Locacion" class="topic-entities">
             <dt>Menciones</dt>

@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { AiSummaryComponent } from '../../ai-summary/ai-summary.component';
 import { ApiService } from '../../services/api.service';
 import { users } from '../../interfaces/users';
 import { DashboardEntityType, DashboardEvidence, DashboardEvidenceFilters, DashboardSelection } from '../../interfaces/dashboard-evidence';
@@ -9,7 +10,7 @@ import { DashboardEntityType, DashboardEvidence, DashboardEvidenceFilters, Dashb
 @Component({
   standalone: true,
   selector: 'app-dashboard-evidence',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AiSummaryComponent],
   templateUrl: './dashboard-evidence.component.html',
   styleUrl: './dashboard-evidence.component.css'
 })

@@ -1,10 +1,18 @@
 import { Component, DestroyRef, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { EMPTY, Subject, catchError, switchMap } from 'rxjs';
+import { EMPTY, Subject, Subscription, catchError, firstValueFrom, switchMap, timer } from 'rxjs';
 import {
-  Prospecto, ProspectoFormulario, ProspectosService,
-  EstadoProspecto, TipoCorreoProspecto
+  BorradorProspecto, EstadoCorreoProspecto, EstadoProspecto, ImportacionProspectos,
+  Prospecto, ProspectoFormulario, ProspectosService, TipoCorreoProspecto, VistaCorreoProspectos
 } from '../services/prospectos.service';
+
+interface ProgresoCorreo {
+  total: number;
+  procesados: number;
+  enviados: number;
+  omitidos: number;
+  revisar: number;
+}
 
 function nuevoFormulario(): ProspectoFormulario {
   return {
@@ -25,6 +33,7 @@ export class ProspectosComponent implements OnInit {
   readonly limite = 25;
   buscar = '';
   filtroEstado = '';
+  filtroCorreo: EstadoCorreoProspecto | '' = '';
   cargando = false;
   guardando = false;
   enviando = false;
@@ -36,10 +45,26 @@ export class ProspectosComponent implements OnInit {
   editandoId: number | null = null;
   form: ProspectoFormulario = nuevoFormulario();
 
+  importacionAbierta = false;
+  archivo: File | null = null;
+  importando = false;
+  importacionConfirmada = false;
+  resultadoImportacion: ImportacionProspectos | null = null;
+  errorImportacion = '';
+
+  correoAbierto = false;
   destinatarioCorreo: Prospecto | null = null;
   tipoCorreo: TipoCorreoProspecto = 'presentacion';
   asuntoCorreo = '';
   mensajeCorreo = '';
+  revisandoCorreo = false;
+  vistaCorreo: VistaCorreoProspectos | null = null;
+  errorCorreo = '';
+  progresoCorreo: ProgresoCorreo | null = null;
+  detenerLote = false;
+  prospectoPorVerificar: Prospecto | null = null;
+  verificandoEnvio = false;
+  errorVerificacion = '';
 
   readonly estados: { value: EstadoProspecto; label: string }[] = [
     { value: 'nuevo', label: 'Nuevo' },
@@ -57,14 +82,22 @@ export class ProspectosComponent implements OnInit {
     { value: 'anuncio', label: 'Anuncio' }
   ];
 
-  private readonly consultas = new Subject<void>();
+  readonly estadosCorreo: Record<EstadoCorreoProspecto, string> = {
+    pendiente: 'Pendiente', enviado: 'Enviado', verificar: 'Por verificar', bloqueado: 'No contactar'
+  };
 
-  constructor(private prospectosService: ProspectosService, private destroyRef: DestroyRef) {}
+  private readonly consultas = new Subject<void>();
+  private solicitudVista?: Subscription;
+  private destruido = false;
+
+  constructor(private prospectosService: ProspectosService, private destroyRef: DestroyRef) {
+    this.destroyRef.onDestroy(() => { this.destruido = true; });
+  }
 
   ngOnInit(): void {
     this.consultas.pipe(
       switchMap(() => this.prospectosService.listar(
-        this.buscar, this.filtroEstado, this.pagina, this.limite
+        this.buscar, this.filtroEstado, this.pagina, this.limite, this.filtroCorreo
       ).pipe(catchError(err => {
         this.errorLista = err?.error?.error || 'No se pudieron cargar los prospectos.';
         this.cargando = false;
@@ -75,15 +108,15 @@ export class ProspectosComponent implements OnInit {
       this.prospectos = respuesta.prospectos ?? [];
       this.total = respuesta.total ?? 0;
       this.cargando = false;
+      if (this.pagina > this.totalPaginas) {
+        this.pagina = this.totalPaginas;
+        this.cargar();
+      }
     });
     this.cargar();
   }
 
   get totalPaginas(): number { return Math.max(1, Math.ceil(this.total / this.limite)); }
-
-  get correoPersonalizado(): boolean {
-    return this.tipoCorreo === 'personalizado' || this.tipoCorreo === 'anuncio';
-  }
 
   cargar(): void {
     this.cargando = true;
@@ -164,53 +197,202 @@ export class ProspectosComponent implements OnInit {
     });
   }
 
-  abrirCorreo(p: Prospecto): void {
-    if (this.enviando) return;
-    if (p.no_contactar) {
-      this.mostrarAviso('Este contacto está marcado como «No contactar».', true);
-      return;
-    }
-    this.destinatarioCorreo = p;
-    this.tipoCorreo = 'presentacion';
-    this.asuntoCorreo = '';
-    this.mensajeCorreo = '';
-    this.aviso = '';
+  abrirImportacion(): void {
+    this.importacionAbierta = true;
+    this.archivo = null;
+    this.resultadoImportacion = null;
+    this.importacionConfirmada = false;
+    this.errorImportacion = '';
   }
 
-  cerrarCorreo(): void { if (!this.enviando) this.destinatarioCorreo = null; }
+  cerrarImportacion(): void {
+    if (!this.importando) this.importacionAbierta = false;
+  }
 
-  enviarCorreo(): void {
-    const p = this.destinatarioCorreo;
-    if (!p || this.enviando) return;
-    if (this.correoPersonalizado && (!this.asuntoCorreo.trim() || !this.mensajeCorreo.trim())) {
-      this.mostrarAviso('Completá el asunto y el mensaje.', true);
+  seleccionarArchivo(evento: Event): void {
+    this.archivo = (evento.target as HTMLInputElement).files?.item(0) ?? null;
+    this.resultadoImportacion = null;
+    this.importacionConfirmada = false;
+    this.errorImportacion = '';
+    if (this.archivo && this.archivo.size > 5 * 1024 * 1024) {
+      this.errorImportacion = 'El archivo supera los 5 MB.';
+      this.archivo = null;
+    }
+  }
+
+  importar(confirmar: boolean): void {
+    if (!this.archivo || this.importando || (confirmar && !this.resultadoImportacion?.nuevos)) return;
+    this.importando = true;
+    this.errorImportacion = '';
+    this.prospectosService.importar(this.archivo, confirmar).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: resultado => {
+        this.importando = false;
+        this.resultadoImportacion = resultado;
+        this.importacionConfirmada = confirmar;
+        if (confirmar) {
+          this.pagina = 1;
+          this.cargar();
+        }
+      },
+      error: err => {
+        this.importando = false;
+        this.errorImportacion = err?.error?.error || 'No se pudo leer o guardar el archivo.';
+      }
+    });
+  }
+
+  abrirCorreo(p: Prospecto | null = null): void {
+    if (this.enviando || p?.no_contactar || p?.estado_correo === 'verificar') return;
+    this.correoAbierto = true;
+    this.destinatarioCorreo = p;
+    this.aviso = '';
+    this.progresoCorreo = null;
+    this.detenerLote = false;
+    this.cambiarTipoCorreo('presentacion');
+  }
+
+  cerrarCorreo(): void {
+    if (this.enviando) return;
+    this.solicitudVista?.unsubscribe();
+    this.revisandoCorreo = false;
+    this.correoAbierto = false;
+    this.destinatarioCorreo = null;
+  }
+
+  cambiarTipoCorreo(tipo: TipoCorreoProspecto): void {
+    this.tipoCorreo = tipo;
+    this.asuntoCorreo = '';
+    this.mensajeCorreo = '';
+    this.borradorEditado();
+    if (tipo !== 'personalizado' && tipo !== 'anuncio') this.revisarCorreo(true);
+  }
+
+  borradorEditado(): void {
+    this.vistaCorreo = null;
+    this.errorCorreo = '';
+  }
+
+  revisarCorreo(usarPlantilla = false): void {
+    if (this.revisandoCorreo || this.enviando) return;
+    if (!this.asuntoCorreo && !this.mensajeCorreo && this.tipoCorreo !== 'personalizado' && this.tipoCorreo !== 'anuncio') {
+      usarPlantilla = true;
+    }
+    if (!usarPlantilla && (!this.asuntoCorreo.trim() || !this.mensajeCorreo.trim())) {
+      this.errorCorreo = 'Completá el asunto y el mensaje.';
       return;
     }
-    if (!confirm(`¿Enviar este correo desde ventas@netvora.org a ${p.email}?`)) return;
+    const borrador: BorradorProspecto = { tipo: this.tipoCorreo };
+    if (!usarPlantilla) {
+      borrador.asunto = this.asuntoCorreo;
+      borrador.mensaje = this.mensajeCorreo;
+    }
+    this.borradorEditado();
+    this.revisandoCorreo = true;
+    this.solicitudVista = this.prospectosService.vistaCorreo(borrador, this.destinatarioCorreo?.id).pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe({
+      next: vista => {
+        this.revisandoCorreo = false;
+        this.asuntoCorreo = vista.borrador.asunto;
+        this.mensajeCorreo = vista.borrador.mensaje;
+        this.vistaCorreo = vista;
+      },
+      error: err => {
+        this.revisandoCorreo = false;
+        this.errorCorreo = err?.error?.error || 'No se pudo generar la vista previa.';
+      }
+    });
+  }
 
+  async enviarCorreo(): Promise<void> {
+    const vista = this.vistaCorreo;
+    if (!vista?.destinatarios.length || this.enviando || this.progresoCorreo) return;
+    const individual = this.destinatarioCorreo;
+    const total = vista.destinatarios.length;
+    const progreso = { total, procesados: 0, enviados: 0, omitidos: vista.omitidos, revisar: 0 };
+    if (!individual) this.progresoCorreo = progreso;
     this.enviando = true;
-    this.prospectosService.enviarCorreo(p.id, {
-      tipo: this.tipoCorreo,
-      asunto: this.asuntoCorreo,
-      mensaje: this.mensajeCorreo
-    }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: respuesta => {
-        this.enviando = false;
-        if (!respuesta.ok) {
-          this.mostrarAviso(respuesta.message || 'No se pudo enviar el correo.', true);
-          return;
+    this.errorCorreo = '';
+
+    for (const destinatario of vista.destinatarios) {
+      if (this.detenerLote || this.destruido) break;
+      try {
+        const respuesta = await firstValueFrom(this.prospectosService.enviarCorreo(destinatario.id, {
+          ...vista.borrador,
+          solo_pendientes: !individual || individual.estado_correo === 'pendiente',
+          email_esperado: destinatario.email
+        }).pipe(takeUntilDestroyed(this.destroyRef)), { defaultValue: null });
+        if (!respuesta) break;
+        progreso.procesados++;
+        progreso.enviados++;
+        if (!respuesta.seguimiento_guardado) {
+          progreso.revisar++;
+          this.errorCorreo = 'Gmail aceptó el correo. Revisá el seguimiento del último contacto antes de continuar.';
+          break;
         }
-        this.destinatarioCorreo = null;
-        this.mostrarAviso(
-          respuesta.seguimiento_guardado
-            ? `Gmail API aceptó el correo para ${respuesta.destinatario}.`
-            : `Correo aceptado por Gmail API, pero no se pudo guardar el seguimiento. Revisá los logs.`
-        );
+      } catch (err: any) {
+        if (this.destruido) break;
+        if (!individual && (err?.status === 400 || err?.status === 404 || err?.status === 409 ||
+            (err?.status === 403 && err?.error?.ok === false))) {
+          progreso.procesados++;
+          progreso.omitidos++;
+        } else {
+          this.errorCorreo = err?.error?.error || 'Se interrumpió el envío. Revisá el estado en el directorio antes de continuar.';
+          if (!err?.status || err.status === 502 || err.status >= 500 && err.status !== 503) {
+            progreso.procesados++;
+            progreso.revisar++;
+          }
+          break;
+        }
+      }
+      if (!individual && progreso.procesados < total && !this.detenerLote && !this.destruido) {
+        await firstValueFrom(timer(700).pipe(takeUntilDestroyed(this.destroyRef)), { defaultValue: null });
+      }
+    }
+
+    this.enviando = false;
+    if (!this.destruido) {
+      this.cargar();
+      if (individual && progreso.enviados && !progreso.revisar) {
+        this.cerrarCorreo();
+        this.mostrarAviso(`Gmail aceptó el correo para ${individual.email}.`);
+      } else if (individual && progreso.revisar) {
+        this.vistaCorreo = null;
+      }
+    }
+  }
+
+  volverARevisarPendientes(): void {
+    if (this.enviando) return;
+    this.progresoCorreo = null;
+    this.detenerLote = false;
+    this.revisarCorreo();
+  }
+
+  abrirVerificacion(prospecto: Prospecto): void {
+    this.prospectoPorVerificar = prospecto;
+    this.errorVerificacion = '';
+  }
+
+  cerrarVerificacion(): void {
+    if (!this.verificandoEnvio) this.prospectoPorVerificar = null;
+  }
+
+  verificarEnvio(enviado: boolean): void {
+    const prospecto = this.prospectoPorVerificar;
+    if (!prospecto || this.verificandoEnvio) return;
+    this.verificandoEnvio = true;
+    this.errorVerificacion = '';
+    this.prospectosService.verificarEnvio(prospecto.id, enviado).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: respuesta => {
+        this.verificandoEnvio = false;
+        this.cerrarVerificacion();
+        this.mostrarAviso(respuesta.message);
         this.cargar();
       },
       error: err => {
-        this.enviando = false;
-        this.mostrarAviso(err?.error?.error || 'No se pudo enviar el correo.', true);
+        this.verificandoEnvio = false;
+        this.errorVerificacion = err?.error?.error || 'No se pudo guardar la revisión del envío.';
       }
     });
   }

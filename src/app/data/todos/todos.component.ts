@@ -2546,6 +2546,7 @@ return {
               : (this.users ?? []).map(
                   user => String(user.idTweetUser)
                 ),
+          summaryMediaContext: this.selectedUsers.length ? undefined : 'default',
           searchText: this.searchText
         }
       }

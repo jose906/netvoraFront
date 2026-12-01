@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
+import { customSummaryScope, publicationSummaryPeriod, SummaryScope } from '../ai-summary/summary-scope';
 import { ApiService } from '../services/api.service';
 
 import { NewsItem } from '../interfaces/NewsItem';
@@ -140,6 +141,7 @@ errorPulse = '';
 
   loadMoreError = false;
   private postsQuery?: Parameters<ApiService['getPostsCategoria']>[0];
+  summaryScope?: SummaryScope;
   currentPage: number = 1;
   pageSize: number = 10;
   hasMore: boolean = false;
@@ -390,7 +392,7 @@ currentRole: UserRole = 'viewer';
 
     this.selectedCategoryPath =
       String(
-        data['categoryPath'] ?? ''
+        data['categoriaPath'] ?? data['categoryPath'] ?? ''
       );
 
 
@@ -740,6 +742,10 @@ loadPulse(): void {
       body
     );
     this.postsQuery = body;
+    const period = publicationSummaryPeriod(body.startDate, body.endDate);
+    this.summaryScope = this.selectedUsers.length || body.searchText
+      ? customSummaryScope({ ...period, categories: [body.categoria], media: body.users, search: body.searchText })
+      : { type: 'CATEGORY', ...period, category: body.categoria };
     this.fetchPosts(body);
   }
 

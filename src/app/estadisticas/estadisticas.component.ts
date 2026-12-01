@@ -1,6 +1,7 @@
 import { DashboardEntityType, DashboardSelection } from '../interfaces/dashboard-evidence';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
+import { customSummaryScope, SummaryScope } from '../ai-summary/summary-scope';
 
 import { users } from '../interfaces/users';
 import { ApiService } from '../services/api.service';
@@ -103,6 +104,7 @@ export class EstadisticasComponent implements OnInit {
   }
 
   statisticsFilters?: StatisticsFilters;
+  summaryScope?: SummaryScope;
 
   @ViewChild('reportSource', { static: true }) private reportSource!: ElementRef<HTMLElement>;
   @ViewChild('reportDialog', { static: true }) private reportDialog!: ElementRef<HTMLDialogElement>;
@@ -316,18 +318,21 @@ export class EstadisticasComponent implements OnInit {
     const requestId = ++this.usersRequestId;
     this.loadingUsers = true;
     this.users = [];
+    this.syncSummaryScope();
 
     this.apiService.getUsers2(tipoFinal).subscribe({
       next: (data: users[]) => {
         if (requestId !== this.usersRequestId) return;
         this.users = Array.isArray(data) ? data : [];
         this.loadingUsers = false;
+        this.syncSummaryScope();
       },
       error: (error: unknown) => {
         if (requestId !== this.usersRequestId) return;
         console.error('Error al cargar cuentas:', error);
         this.users = [];
         this.loadingUsers = false;
+        this.syncSummaryScope();
       }
     });
   }
@@ -494,7 +499,38 @@ export class EstadisticasComponent implements OnInit {
       type_user: type === 'todos' ? undefined : type,
       entidad: this.appliedEntity || undefined, entity_type: this.appliedEntityType
     };
+    this.syncSummaryScope();
     this.reportStatus = '';
+  }
+
+  private syncSummaryScope(): void {
+    const filters = this.statisticsFilters;
+    if (!filters) return;
+
+    const period = { start_date: filters.start, end_date: filters.end };
+    if (filters.entidad) {
+      this.summaryScope = { unavailable: 'El filtro de mención por entidad está fuera del alcance de los resúmenes personalizados.' };
+    } else if (!filters.users.length && !filters.topic_ids.length && !filters.search &&
+      filters.type_user !== 'Entidad' && filters.type_user !== 'Persona') {
+      this.summaryScope = filters.categoria
+        ? { type: 'CATEGORY', ...period, category: filters.categoria }
+        : { type: 'GENERAL', ...period };
+    } else if (this.loadingUsers) {
+      this.summaryScope = undefined;
+    } else {
+      const available = this.users.map(user => String(user.idTweetUser));
+      if (filters.type_user && filters.users.some(id => !available.includes(id))) {
+        this.summaryScope = { unavailable: 'El resumen requiere cuentas identificadas para el tipo de cuenta de esta vista.' };
+        return;
+      }
+      this.summaryScope = customSummaryScope({
+        ...period,
+        categories: filters.categoria ? [filters.categoria] : undefined,
+        media: filters.users.length ? filters.users : available,
+        topic_ids: filters.topic_ids.length ? filters.topic_ids : undefined,
+        search: filters.search || undefined
+      });
+    }
   }
 
   trackByUserId = (_: number, user: users): string => String(user.idTweetUser);

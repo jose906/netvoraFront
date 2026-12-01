@@ -1,4 +1,5 @@
 export interface JsonData {
+    tweetid?: string;
     
     texto: string;
     titulo: string;
@@ -8,4 +9,3 @@ export interface JsonData {
     date:string;
   
   }
-  

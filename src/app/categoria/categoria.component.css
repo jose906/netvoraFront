@@ -66,7 +66,7 @@
 
 
   container-type: inline-size;
-  container-name: netvora-page;
+  container-name: nv-explore netvora-page;
 }
 
 /* =========================================================
@@ -202,7 +202,7 @@
 .signal-heading h1 {
   margin: 0;
 
-  color: var(--nv-text);
+  color: #fff;
   font-size: var(--theme-title-size);
   font-weight: 750;
   line-height: 1.12;

@@ -10,6 +10,7 @@
       <p *ngIf="publicacion.url_web">
         <a [href]="publicacion.url_web" target="_blank" rel="noopener noreferrer">Abrir publicación original</a>
       </p>
+      <app-ai-summary *ngIf="publicacion.tweetid" [tweetid]="publicacion.tweetid"></app-ai-summary>
     </ng-container>
     <ng-template #sinPublicacion><p>Selecciona una publicación para ver su detalle.</p></ng-template>
     <button type="button" class="nv-button" (click)="goBack()">Volver</button>

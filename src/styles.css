@@ -1,6 +1,6 @@
 :root {
   --theme-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --theme-bg: #f6f7fb;
+  --theme-bg: #fff;
   --theme-banner: linear-gradient(115deg, #201434 16%, #2f1e4d 65%, #422b66);
   --theme-banner-pattern:
     radial-gradient(ellipse at 88% 20%, #9663e02e, transparent 60%),
@@ -8,12 +8,12 @@
   --theme-banner-line: #433064;
   --theme-banner-muted: #e4daf3;
   --theme-surface: #fff;
-  --theme-surface-soft: #faf9fd;
+  --theme-surface-soft: #f8f6fc;
   --theme-text: #172136;
   --theme-text-soft: #334155;
   --theme-muted: #526178;
   --theme-muted-light: #64748b;
-  --theme-line: #e6dfed;
+  --theme-line: #ece8f2;
   --theme-line-strong: #cfd6e4;
   --theme-primary: #6d28d9;
   --theme-primary-dark: #5b21b6;
@@ -31,7 +31,7 @@
   --theme-radius-small: 10px;
   --theme-radius-card: 14px;
   --theme-radius-large: 20px;
-  --theme-shadow: 0 1px 3px rgb(23 33 54 / 6%), 0 8px 24px rgb(23 33 54 / 4%);
+  --theme-shadow: none;
   --theme-shadow-raised: 0 12px 32px rgb(23 33 54 / 12%);
   --theme-page-width: 1440px;
   --theme-page-gutter: clamp(16px, 3vw, 36px);
@@ -734,4 +734,302 @@ span.nv-loading-state {
     max-width: 100%;
     font-size: 16px;
   }
+}
+
+/* =========================================================
+   NETVORA FLAT LAYER
+   Contenido directamente sobre la página: sin tarjetas, sin
+   sombras y sin cajas con borde. La jerarquía la dan la
+   tipografía, el espacio y las líneas finas (hairlines).
+   Los overlays (diálogos, drawers, menús) conservan elevación.
+   `!important` solo porque el encapsulado de Angular añade
+   atributos que suben la especificidad de cada componente.
+========================================================= */
+
+/* Banner: la única superficie de color. Sin borde, texto siempre claro. */
+:root .nv-banner {
+  border: 0 !important;
+  border-radius: 20px;
+  box-shadow: none !important;
+}
+
+:root .nv-banner :is(h1, h2) {
+  color: #fff !important;
+}
+
+/* Contenedores que antes eran tarjetas */
+:root :is(
+  .nv-quiet-surface,
+  .nv-filter-panel,
+  .nv-summary-panel,
+  .nv-page .nv-feed-heading .signal-pulse,
+  .signal-pulse,
+  .filters,
+  .filters-section,
+  .filters-row,
+  .news-card,
+  .news-item,
+  .skeleton-card,
+  .skeleton-item,
+  .empty-state,
+  .topic-surface,
+  .sources-panel,
+  .section-card,
+  .subscription-card,
+  .panel,
+  .page-status,
+  .admin-user-history-card,
+  .admin-email-panel,
+  .crm-panel,
+  .radar-card,
+  .radar-loading,
+  .detalle-container,
+  .loading-container,
+  .insights article,
+  .analysis-card,
+  .activity-chart,
+  .explore-main-card,
+  .explore-secondary-card,
+  .replies-chart-panel,
+  .replies-summary,
+  .dashboard-pro-lock,
+  .sv-card,
+  .sv-timeline,
+  .evidence-panel,
+  .conversation-summary,
+  .conversation-stats,
+  .conversation-locked,
+  .account-summary,
+  .profile-help,
+  .nv-dashboard-page .dashboard-notice,
+  .nv-dashboard-page .sv-notice,
+  .nv-dashboard-page .metrics-grid,
+  .nv-dashboard-page .sv-kpis,
+  .nv-dashboard-page .chart-wrap,
+  .nv-dashboard-page .replies-chart-visual,
+  .nv-dashboard-page .wordcloud-body,
+  .nv-dashboard-page .metric-card
+) {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Las tarjetas de publicaciones se convierten en un feed editorial */
+:root :is(.news-card, .news-item) {
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  border-width: 0 !important;
+  transform: none !important;
+}
+
+:root :is(.news-card, .news-item) + :is(.news-card, .news-item) {
+  border-top: 1px solid var(--theme-line) !important;
+}
+
+/* Filtros: una barra de herramientas sobre una línea fina */
+:root :is(.nv-filter-panel, .filters, .filters-section, .filters-row) {
+  padding-inline: 0 !important;
+  padding-block: 14px !important;
+  border-width: 0 !important;
+  border-block: 1px solid var(--theme-line) !important;
+}
+
+/* Resumen del monitoreo: bloques abiertos con divisores finos */
+:root .nv-page .signal-pulse {
+  border-width: 0 !important;
+  margin-bottom: 8px;
+}
+
+:root .nv-explore-page .signal-pulse > :is(.pulse-summary, .pulse-activity, .pulse-sentiment) {
+  padding-inline: 0;
+}
+
+:root .nv-explore-page .signal-pulse > .pulse-sentiment {
+  padding-inline-start: clamp(18px, 3vw, 40px);
+}
+
+:root .nv-explore-page .signal-pulse > .pulse-activity {
+  padding-inline-end: clamp(18px, 3vw, 40px);
+}
+
+/* Métricas como fila tipográfica, no como mini-tarjetas */
+:root :is(.pulse-metrics, .nv-explore-page .pulse-summary .pulse-metrics) {
+  gap: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+:root :is(.pulse-metric, .nv-explore-page .pulse-metrics .pulse-metric) {
+  padding: 4px 20px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+:root .nv-page .pulse-metrics .pulse-metric:first-child {
+  padding-inline-start: 0 !important;
+}
+
+:root .nv-page .pulse-metrics .pulse-metric + .pulse-metric {
+  border-inline-start: 1px solid var(--theme-line) !important;
+}
+
+/* Paneles que antes eran cajas: alineados al borde del contenido */
+:root .nv-summary-panel,
+:root .nv-page :is(.topic-surface, .sources-panel, .section-card, .panel, .crm-panel, .radar-card) {
+  padding-inline: 0 !important;
+}
+
+:root .pulse-metric .pulse-metric-label {
+  color: var(--theme-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+:root .pulse-metric .pulse-metric-value {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(24px, 2.4vw, 32px) !important;
+  font-weight: 750;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+@container nv-explore (max-width: 540px) {
+  :root .nv-explore-page .pulse-summary .pulse-metrics {
+    row-gap: 18px !important;
+  }
+
+  :root .nv-page .pulse-metrics .pulse-metric:nth-child(odd) {
+    padding-inline-start: 0 !important;
+    border-inline-start: 0 !important;
+  }
+
+  :root .nv-explore-page .signal-pulse > :is(.pulse-activity, .pulse-sentiment) {
+    padding-inline: 0;
+  }
+}
+
+/* Títulos de sección más editoriales */
+:root .nv-page :is(.pulse-section-head h2, .pulse-block-head h3) {
+  margin: 0;
+  color: var(--theme-text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+/* Barras: sin pistas grises pesadas */
+:root .nv-page .sentiment-track {
+  height: 4px;
+  background: var(--theme-line);
+}
+
+/* Estados de error y aviso: solo un tinte suave y una marca lateral */
+:root .nv-error-state[role="alert"],
+:root details.nv-error-state {
+  border: 0 !important;
+  border-inline-start: 3px solid var(--theme-danger) !important;
+  border-radius: 0 8px 8px 0 !important;
+  box-shadow: none !important;
+}
+
+.nv-loading-state {
+  border: 0;
+  background: transparent;
+}
+
+/* Estados vacíos centrados, sin caja */
+:root .empty-state {
+  padding-block: 48px !important;
+}
+
+/* Inputs de filtros: relleno suave, sin borde duro */
+:root :is(.nv-filter-grid, .nv-explore-page .hero-category-switch) .mat-mdc-form-field {
+  --mdc-outlined-text-field-outline-color: transparent;
+  --mdc-outlined-text-field-hover-outline-color: var(--theme-primary-border);
+}
+
+:root .nv-filter-grid .mat-mdc-text-field-wrapper {
+  background: var(--theme-surface-soft);
+}
+
+:root .nv-filter-grid .mat-mdc-form-field:not(.mat-focused) :is(.mdc-notched-outline__leading, .mdc-notched-outline__notch, .mdc-notched-outline__trailing) {
+  border-color: transparent !important;
+}
+
+/* Botones primarios/fantasma más limpios */
+:root :is(.btn-ghost, .nv-filter-panel .btn-ghost) {
+  border-color: transparent !important;
+  background: var(--theme-surface-soft) !important;
+}
+
+:root .btn-ghost:hover:not(:disabled) {
+  background: var(--theme-primary-soft) !important;
+}
+
+/* Perfil: pie de formulario sin franja de color */
+:root .section-card .section-actions {
+  background: transparent !important;
+  border-top: 1px solid var(--theme-line);
+}
+
+/* Columna lateral del perfil: bloques separados por una línea fina */
+:root .side-column > :is(.account-summary, .profile-help) {
+  padding-inline: 0 !important;
+}
+
+:root .side-column > .profile-help {
+  border-top: 1px solid var(--theme-line) !important;
+}
+
+/* Estadísticas: navegación como texto, no como fila de botones con borde */
+:root .category-navigation .category-tab {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--theme-muted);
+}
+
+:root .category-navigation .category-tab:hover {
+  background: var(--theme-surface-soft) !important;
+  color: var(--theme-text);
+}
+
+:root .category-navigation .category-tab.is-active {
+  background: var(--theme-primary-soft) !important;
+  color: var(--theme-primary-dark);
+}
+
+:root :is(.stats-quick-actions button, .context-chip) {
+  border-color: transparent !important;
+  background: var(--theme-surface-soft) !important;
+}
+
+:root .stats-quick-actions button:hover {
+  background: var(--theme-primary-soft) !important;
+  color: var(--theme-primary-dark);
+}
+
+:root .statistics-section-nav {
+  gap: 4px 22px !important;
+}
+
+:root .statistics-section-nav button {
+  padding: 10px 0 !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--theme-muted) !important;
+  font-weight: 650;
+}
+
+:root .statistics-section-nav button:is(:hover, :focus-visible) {
+  border-bottom-color: var(--theme-primary) !important;
+  color: var(--theme-text) !important;
 }

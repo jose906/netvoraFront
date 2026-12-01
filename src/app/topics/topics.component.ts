@@ -2,6 +2,7 @@ import { Component, Injectable, OnDestroy, OnInit } from '@angular/core';
 import { DateAdapter, MAT_DATE_LOCALE, NativeDateAdapter } from '@angular/material/core';
 import { Subscription } from 'rxjs';
 import { Router, ActivatedRoute } from '@angular/router';
+import { customSummaryScope, SummaryScope } from '../ai-summary/summary-scope';
 
 import { ApiService } from '../services/api.service';
 
@@ -142,6 +143,7 @@ export class TopicsComponent implements OnInit, OnDestroy {
   users: users[] = [];
 
   selectedUsers: string[] = [];
+  private summaryMediaContext?: 'linked' | 'default';
 
 
   // =========================================================
@@ -150,6 +152,7 @@ export class TopicsComponent implements OnInit, OnDestroy {
 
   loadMoreError = false;
   private postsQuery?: Parameters<ApiService['getTopic']>[0];
+  summaryScope?: SummaryScope;
   currentPage: number = 1;
 
   pageSize: number = 10;
@@ -306,6 +309,7 @@ export class TopicsComponent implements OnInit, OnDestroy {
 
     if (accountIds) {
       this.selectedUsers = accountIds.split(',').filter(id => /^[0-9]{1,20}$/.test(id));
+      this.summaryMediaContext = 'linked';
     } else if (
       Array.isArray(
         navigationState
@@ -321,6 +325,9 @@ export class TopicsComponent implements OnInit, OnDestroy {
               String(id)
           )
           .filter(Boolean);
+
+      const context = navigationState.summaryMediaContext;
+      if (context === 'linked' || context === 'default') this.summaryMediaContext = context;
 
     }
 
@@ -892,6 +899,8 @@ export class TopicsComponent implements OnInit, OnDestroy {
             ...this.selectedUsers
           ],
 
+          summaryMediaContext: this.summaryMediaContext,
+
           searchText:
             this.searchText
 
@@ -922,6 +931,10 @@ export class TopicsComponent implements OnInit, OnDestroy {
   // =========================================================
   // FILTRAR
   // =========================================================
+
+  useSelectedMediaForSummary(): void {
+    this.summaryMediaContext = undefined;
+  }
 
   filtrar(): void {
 
@@ -975,6 +988,7 @@ export class TopicsComponent implements OnInit, OnDestroy {
 
     this.selectedUsers =
       [];
+    this.summaryMediaContext = undefined;
 
     this.searchText =
       '';
@@ -1304,6 +1318,17 @@ export class TopicsComponent implements OnInit, OnDestroy {
 
 
     this.postsQuery = body;
+    const id = Number(body.topicId);
+    const start = body.startDate ?? body.endDate;
+    const period = { start_date: start, end_date: body.endDate ?? start };
+    const defaultMedia = new Set(this.users.map(user => String(user.idTweetUser)));
+    // Los enlaces desde Inicio y Nuevos temas incluyen los medios seguidos por defecto.
+    const linkedDefault = this.summaryMediaContext === 'linked' && this.selectedUsers.length === defaultMedia.size &&
+      this.selectedUsers.every(user => defaultMedia.has(user));
+    const filteredMedia = this.selectedUsers.length > 0 && this.summaryMediaContext !== 'default' && !linkedDefault;
+    this.summaryScope = filteredMedia || body.searchText
+      ? customSummaryScope({ ...period, topic_ids: [id], media: body.users?.length ? body.users : undefined, search: body.searchText })
+      : { type: 'TOPIC', ...period, topic_id: id };
     this.fetchPosts(body);
   }
 

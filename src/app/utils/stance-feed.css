@@ -62,7 +62,7 @@
 
 
   container-type: inline-size;
-  container-name: netvora-entities;
+  container-name: nv-explore netvora-entities;
 }
 
 /* ENCABEZADO */
@@ -197,7 +197,7 @@
 .signal-heading h1 {
   margin: 0;
 
-  color: var(--nv-text);
+  color: #fff;
   font-size: var(--theme-title-size);
   font-weight: 750;
   line-height: 1.12;

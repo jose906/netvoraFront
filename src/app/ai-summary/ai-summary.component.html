@@ -1,0 +1,115 @@
+<ng-container *ngIf="tweetid; else consolidated">
+  <button type="button" class="nv-summary-action" [attr.aria-expanded]="articleOpen" (click)="toggleArticles()">
+    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+    {{ articleOpen ? 'Ocultar resumen de la noticia' : 'Ver resumen de la noticia' }}
+  </button>
+  <section *ngIf="articleOpen" class="nv-summary-articles" aria-label="Resúmenes de las noticias">
+    <p *ngIf="state === 'generating'" class="nv-summary-note" role="status">
+      <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+      Preparando el resumen de la noticia… Si aún no existía, puede tardar hasta un minuto.
+    </p>
+    <div *ngIf="error || hasPendingArticles" role="alert" class="nv-summary-feedback">
+      <p *ngIf="error">{{ error }}</p>
+      <button type="button" class="nv-summary-action" (click)="loadArticles()">Intentar de nuevo</button>
+    </div>
+    <p *ngIf="state === 'ready' && !articles.length" class="nv-summary-note">
+      Esta publicación no enlaza una noticia que se pueda resumir.
+    </p>
+    <article *ngFor="let article of articles" class="nv-summary-article">
+      <h4 *ngIf="article.title">{{ article.title }}</h4>
+      <p *ngIf="article.domain" class="nv-summary-note">{{ article.domain }}</p>
+      <p *ngIf="article.summary?.trim(); else articleWithoutSummary" class="nv-summary-copy">{{ article.summary }}</p>
+      <ng-template #articleWithoutSummary>
+        <p class="nv-summary-note">{{ articleNote(article) }}</p>
+      </ng-template>
+      <ul *ngIf="article.key_points.length" aria-label="Puntos clave">
+        <li *ngFor="let point of article.key_points">{{ point }}</li>
+      </ul>
+      <a *ngIf="isWebUrl(article.url)" [href]="article.url" target="_blank" rel="noopener noreferrer">
+        Leer noticia original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </article>
+  </section>
+</ng-container>
+
+<ng-template #consolidated>
+  <section *ngIf="scope" class="nv-summary-panel" [attr.aria-label]="heading">
+    <header class="nv-summary-heading">
+      <i class="fa-solid fa-wand-magic-sparkles nv-summary-icon" aria-hidden="true"></i>
+      <div>
+        <h2>{{ heading }}</h2>
+        <p *ngIf="period?.start_date as start" class="nv-summary-note">
+          <time [attr.datetime]="start">{{ start | date:'dd/MM/yyyy':'UTC' }}</time>
+          <ng-container *ngIf="period?.end_date && period?.end_date !== start">
+            al <time [attr.datetime]="period?.end_date">{{ period?.end_date | date:'dd/MM/yyyy':'UTC' }}</time>
+          </ng-container>
+        </p>
+      </div>
+    </header>
+
+    <p *ngIf="unavailable" class="nv-summary-note" role="status">{{ unavailable }}</p>
+    <p *ngIf="query && query.type !== 'CUSTOM'" class="nv-summary-note">La consulta abarca todas las fuentes del catálogo.</p>
+    <p *ngIf="state === 'reading'" class="nv-summary-note" role="status">Consultando el resumen…</p>
+    <p *ngIf="state === 'missing'" class="nv-summary-note">Aún no hay un resumen para esta selección.</p>
+    <p *ngIf="error" class="nv-summary-error" role="alert">{{ error }}</p>
+    <button *ngIf="state === 'readError'" type="button" class="nv-summary-action" (click)="loadSummary(false)">
+      Consultar de nuevo
+    </button>
+    <div *ngIf="state === 'missing' || state === 'generating' || state === 'generationError'" role="status">
+      <button type="button" class="nv-summary-generate" [disabled]="state === 'generating'" (click)="loadSummary(true)">
+        <i *ngIf="state === 'generating'" class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+        {{ state === 'generating' ? 'Generando resumen…' : 'Generar resumen' }}
+      </button>
+    </div>
+
+    <ng-container *ngIf="summary as data">
+      <h3 *ngIf="data.title && data.title !== heading">{{ data.title }}</h3>
+      <p class="nv-summary-copy">{{ data.summary }}</p>
+      <p *ngIf="data.selection_limited" class="nv-summary-selection">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        El resumen usa una selección de las fuentes disponibles.
+      </p>
+      <p *ngIf="data.generated_at as generated" class="nv-summary-note">
+        Generado el <time [attr.datetime]="generated">{{ generated | date:'dd/MM/yyyy, HH:mm':'-0400' }}</time> (hora de Bolivia)
+      </p>
+
+      <details *ngIf="data.key_points?.length || data.main_narratives?.length || data.timeline?.length || sources.length">
+        <summary>Ver más información</summary>
+        <div *ngIf="data.key_points?.length">
+          <h3>Puntos clave</h3>
+          <ul><li *ngFor="let point of data.key_points">{{ point.text }}</li></ul>
+        </div>
+        <div *ngIf="data.main_narratives?.length">
+          <h3>Narrativas</h3>
+          <ul>
+            <li *ngFor="let narrative of data.main_narratives">
+              <strong>{{ narrative.name }}</strong> {{ narrative.description }}
+            </li>
+          </ul>
+        </div>
+        <div *ngIf="data.timeline?.length">
+          <h3>Línea de tiempo</h3>
+          <ol>
+            <li *ngFor="let step of data.timeline">
+              <time [attr.datetime]="step.date">{{ step.date | date:'dd/MM/yyyy':'UTC' }}</time> · {{ step.event }}
+            </li>
+          </ol>
+        </div>
+        <div *ngIf="sources.length">
+          <h3>Fuentes</h3>
+          <ul>
+            <li *ngFor="let source of sources">
+              <ng-container *ngIf="isWebUrl(source.url); else sourceText">
+                <a [href]="source.url" target="_blank" rel="noopener noreferrer">
+                  {{ source.title || source.medium || source.url }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </ng-container>
+              <ng-template #sourceText>{{ source.title || source.medium }}</ng-template>
+              <span *ngIf="source.title && source.medium" class="nv-summary-note"> · {{ source.medium }}</span>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </ng-container>
+  </section>
+</ng-template>

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { StancePublicaciones } from '../utils/stance-publicaciones';
 import { OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { customSummaryScope, publicationSummaryPeriod, SummaryScope } from '../ai-summary/summary-scope';
 import { ApiService } from '../services/api.service';
 import { NewsItem } from '../interfaces/NewsItem';
 import { users } from '../interfaces/users';
@@ -71,6 +72,7 @@ export class PersonasComponent extends StancePublicaciones implements OnInit {
     endDate: Date | undefined;
   
     searchText = '';
+    summaryScope?: SummaryScope;
   
     users: users[] = [];
     selectedUsers: string[] = [];
@@ -558,6 +560,12 @@ private async loadAccess(): Promise<void> {
       if (text) {
         body.searchText = text;
       }
+
+      this.summaryScope = customSummaryScope({
+        ...publicationSummaryPeriod(body.startDate, body.endDate),
+        media: body.users ?? [],
+        search: body.searchText
+      });
   
   
       // =======================================================

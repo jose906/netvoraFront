@@ -464,6 +464,7 @@
 <section class="chart-section nv-section">
 
   <div class="chart-container" #reportSource>
+    <app-ai-summary *ngIf="summaryScope" [scope]="summaryScope"></app-ai-summary>
     <app-statistics-insights #insights [filters]="statisticsFilters"
       (topicSelected)="applyDashboardSelection({ topicId: $event })"
       (sourceSelected)="applyDashboardSelection({ sourceId: $event })"></app-statistics-insights>

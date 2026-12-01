@@ -53,6 +53,7 @@ import { TopicsComponent } from './topics/topics.component';
 import { CategoriaComponent } from './categoria/categoria.component';
 import { StanceComentariosComponent } from './data/stance-comentarios/stance-comentarios.component';
 import { ProspectosComponent } from './prospectos/prospectos.component';
+import { AiSummaryComponent } from './ai-summary/ai-summary.component';
 
 
 // Initialize Firebase
@@ -121,6 +122,7 @@ const routes: Routes = [
     
   ],
   imports: [
+    AiSummaryComponent,
     StatisticsInsightsComponent,
     LoadMoreDirective,
     DashboardEvidenceComponent,

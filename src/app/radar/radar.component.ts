@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { AiSummaryComponent } from '../ai-summary/ai-summary.component';
 import { RadarActor, RadarCadence, RadarPost, RadarSnapshot, RadarState, RadarStory, RadarWatch } from '../interfaces/radar';
 import { ApiService } from '../services/api.service';
 
@@ -12,7 +13,7 @@ type RadarErrorArea = 'watches' | 'history' | 'settings' | 'stories' | 'correcti
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, AiSummaryComponent],
   selector: 'app-radar',
   templateUrl: './radar.component.html',
   styleUrl: './radar.component.css'

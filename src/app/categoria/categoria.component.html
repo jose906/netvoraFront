@@ -311,6 +311,8 @@
     </div>
   </section>
 
+  <app-ai-summary *ngIf="summaryScope" [scope]="summaryScope" [autoGenerate]="true"></app-ai-summary>
+
   <!-- ERRORES -->
   <div
     *ngIf="error"
@@ -439,6 +441,7 @@
         class="news-text"
         [innerHTML]="formatText(item.text)">
       </div>
+      <app-ai-summary [tweetid]="item.tweetid"></app-ai-summary>
 
       <!-- ENTIDADES -->
       <div

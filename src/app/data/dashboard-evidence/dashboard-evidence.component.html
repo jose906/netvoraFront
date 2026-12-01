@@ -64,6 +64,7 @@
       <strong>{{ post.source }}</strong><span *ngIf="post.sentimiento"> · {{ post.sentimiento }}</span>
       <p>{{ post.text }}</p>
       <a *ngIf="post.url" [href]="post.url" target="_blank" rel="noopener noreferrer">Abrir original</a>
+      <app-ai-summary [tweetid]="post.tweetid"></app-ai-summary>
     </article>
     <div class="evidence-toolbar" *ngIf="data.total > 10">
       <button type="button" [disabled]="page <= 1" (click)="load(page - 1)">Anterior</button>

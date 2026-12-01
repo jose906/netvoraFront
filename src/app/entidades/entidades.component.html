@@ -313,6 +313,8 @@
     </div>
   </section>
 
+  <app-ai-summary *ngIf="summaryScope" [scope]="summaryScope"></app-ai-summary>
+
   <!-- ERRORES -->
   <div
     *ngIf="error"
@@ -458,6 +460,7 @@
         class="news-text"
         [innerHTML]="formatText(item.text)">
       </div>
+      <app-ai-summary [tweetid]="item.tweetid"></app-ai-summary>
 
       <!-- INFORMACIÓN Y ENLACE -->
       <div class="news-meta">

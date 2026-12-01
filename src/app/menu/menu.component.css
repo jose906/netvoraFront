@@ -164,7 +164,7 @@
   display: flex;
   align-items: center;
 
-  color: #94a3b8;
+  color: #6b7686;
 
   font-size: 10px;
   font-weight: 700;
@@ -387,7 +387,7 @@
 }
 
 .menu-description {
-  color: #94a3b8;
+  color: #6b7686;
 
   font-size: 9px;
   font-weight: 500;
@@ -512,7 +512,7 @@
 
   font-size: 9px;
 
-  color: #94a3b8;
+  color: #6b7686;
 
   transition: transform 150ms ease;
 }
@@ -724,7 +724,7 @@ details[open] .chevron {
   text-overflow: ellipsis;
   white-space: nowrap;
 
-  color: #94a3b8;
+  color: #6b7686;
 
   font-size: 9.5px;
   font-weight: 450;

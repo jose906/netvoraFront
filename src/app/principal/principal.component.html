@@ -110,6 +110,9 @@
       </section>
     </div>
 
+    <app-ai-summary *ngIf="(selectedDay?.fecha || todayLabel) as day"
+      [scope]="{ type: 'GENERAL', start_date: day, end_date: day }"></app-ai-summary>
+
     <section class="topic-surface home-panel activity-panel" aria-labelledby="activity-title">
       <header class="panel-heading">
         <div>
@@ -182,6 +185,7 @@
           <a *ngIf="post.url" [href]="post.url" target="_blank" rel="noopener noreferrer">
             Abrir publicación <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
           </a>
+          <app-ai-summary [tweetid]="post.tweetid"></app-ai-summary>
         </article>
         <nav *ngIf="dayPostsOpen && (dayPostsPage > 1 || hasMoreDayPosts)" class="activity-pagination" aria-label="Páginas de publicaciones">
           <button type="button" class="topic-action" [disabled]="dayPostsLoading || dayPostsPage === 1"

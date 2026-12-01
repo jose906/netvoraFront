@@ -70,7 +70,7 @@ class TopicDateAdapter extends NativeDateAdapter {
 @Component({
   selector: 'app-topics',
   templateUrl: './topics.component.html',
-  styleUrls: ['./topic-layout.css', './topics.component.css'],
+  styleUrls: ['./topic-layout.css', './topics.component.css', '../utils/coverage-layout.css'],
   providers: [
     { provide: MAT_DATE_LOCALE, useValue: 'es-BO' },
     { provide: DateAdapter, useClass: TopicDateAdapter }

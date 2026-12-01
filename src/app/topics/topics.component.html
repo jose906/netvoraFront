@@ -1,12 +1,11 @@
 <main class="nv-page nv-explore-page topic-page topic-detail" aria-labelledby="topic-title">
   <header class="nv-banner topic-hero">
     <div>
-      <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
       <a class="topic-breadcrumb" routerLink="/explorar-topicos">
         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Explorar tópicos
       </a>
       <h1 id="topic-title">{{ topicName || (topicId ? 'Detalle del tópico' : 'Tópicos emergentes') }}</h1>
-      <p *ngIf="!topicId">Elige un tema para ver qué medios lo cubren, cómo evoluciona y qué tono tienen sus publicaciones.</p>
+      <p *ngIf="!topicId">Busca un tema para consultar su cobertura, actividad y tono.</p>
     </div>
     <div class="topic-hero-actions">
       <div class="hero-category-switch">
@@ -38,7 +37,7 @@
           </mat-autocomplete>
         </mat-form-field>
       </div>
-      <a *ngIf="topicId" class="topic-hero-link" routerLink="/estadisticas" [queryParams]="radarParams">
+      <a *ngIf="topicId" class="topic-hero-link nv-banner-action" routerLink="/estadisticas" [queryParams]="radarParams">
         <i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Seguir en Radar
       </a>
     </div>
@@ -64,7 +63,6 @@
           <a [routerLink]="['/topics', topic.topic_id]"
             [queryParams]="{ periodo: 'todo' }"
             [state]="{ topic_id: topic.topic_id, topic_name: topic.topic_name }">
-            <i class="fa-solid fa-hashtag recent-symbol" aria-hidden="true"></i>
             <span class="recent-name">{{ topic.topic_name }}</span>
             <span class="recent-volume">{{ topic.total_posts | number }} {{ topic.total_posts === 1 ? 'publicación' : 'publicaciones' }}</span>
             <i class="fa-solid fa-arrow-right recent-arrow" aria-hidden="true"></i>
@@ -122,8 +120,6 @@
       </p>
     </section>
 
-    <app-ai-summary *ngIf="summaryScope" [scope]="summaryScope" [autoGenerate]="true"></app-ai-summary>
-
     <section class="topic-surface topic-overview" aria-labelledby="overview-title">
       <div class="topic-overview-heading">
         <h2 id="overview-title">Resumen de cobertura</h2>
@@ -150,83 +146,86 @@
       </p>
 
       <ng-container *ngIf="!cargandoPulse && pulse">
-        <dl class="topic-metrics">
+        <dl class="coverage-metrics">
           <div>
-            <dt><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Publicaciones</dt>
+            <dt>Publicaciones</dt>
             <dd>{{ totalPublicaciones | number }}</dd>
           </div>
           <div>
-            <dt><i class="fa-regular fa-newspaper" aria-hidden="true"></i> Medios</dt>
+            <dt>Medios</dt>
             <dd>{{ totalFuentes | number }}</dd>
           </div>
           <div>
-            <dt><i class="fa-regular fa-comment" aria-hidden="true"></i> Comentarios</dt>
+            <dt>Comentarios</dt>
             <dd>{{ totalComentarios | number }}</dd>
           </div>
           <div>
-            <dt><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Tono dominante</dt>
-            <dd class="topic-tone" [attr.data-tone]="sentimientoDominante.toLowerCase()">{{ sentimientoDominante }}</dd>
+            <dt>Tono dominante</dt>
+            <dd class="coverage-tone" [attr.data-tone]="sentimientoDominante.toLowerCase()">{{ sentimientoDominante }}</dd>
           </div>
         </dl>
 
-        <div class="topic-insights">
+        <div class="coverage-insights">
           <section class="topic-activity" aria-labelledby="activity-title">
-            <div class="topic-insight-heading">
+            <div class="coverage-insight-heading">
               <h3 id="activity-title">Actividad de los últimos 7 días</h3>
-              <span *ngIf="pulseActivity.length" class="topic-average">
+              <span *ngIf="pulseActivity.length" class="coverage-average">
                 <strong>{{ pulseAverage7d | number }}</strong> por día
               </span>
             </div>
-            <ul *ngIf="pulseActivity.length; else noActivity" class="topic-chart" aria-label="Publicaciones por día">
+            <ul *ngIf="pulseActivity.length; else noActivity" class="coverage-chart"
+              [style.--coverage-days]="pulseActivity.length" aria-label="Publicaciones por día">
               <li *ngFor="let item of pulseActivity">
                 <strong>{{ item.total | number }}</strong>
-                <span class="topic-chart-track" aria-hidden="true">
-                  <span class="topic-chart-bar" [style.height.%]="getPulseHeight(item.total)"></span>
+                <span class="coverage-chart-track" aria-hidden="true">
+                  <span [style.height.%]="getPulseHeight(item.total)"></span>
                 </span>
                 <time [attr.datetime]="item.date">{{ formatPulseDate(item.date) }}</time>
               </li>
             </ul>
             <ng-template #noActivity>
-              <p class="topic-note">Sin actividad registrada en los últimos 7 días.</p>
+              <p class="coverage-note">Sin actividad registrada en los últimos 7 días.</p>
             </ng-template>
           </section>
 
-          <section class="topic-sentiment" aria-labelledby="sentiment-title">
-            <div class="topic-insight-heading">
-              <h3 id="sentiment-title">Sentimiento</h3>
+          <section class="coverage-sentiment" aria-labelledby="sentiment-title">
+            <div class="coverage-insight-heading">
+              <h3 id="sentiment-title">Tono de las publicaciones</h3>
             </div>
-            <p class="topic-note">
-              {{ totalSentimientos | number }} de {{ totalPublicaciones | number }} publicaciones clasificadas<span
+            <p class="coverage-note">
+              {{ totalSentimientos | number }} de {{ totalPublicaciones | number }} publicaciones tienen un tono asignado<span
                 *ngIf="publicacionesSinClasificar"> · {{ publicacionesSinClasificar | number }} sin clasificar</span>
             </p>
             <ng-container *ngIf="totalSentimientos; else noSentiment">
-              <div class="topic-sentiment-bar" aria-hidden="true">
-                <span class="positive" [style.flex-grow]="positivos"></span>
-                <span class="neutral" [style.flex-grow]="neutros"></span>
-                <span class="negative" [style.flex-grow]="negativos"></span>
+              <div class="coverage-tone-bar" aria-hidden="true">
+                <span class="coverage-tone-segment positive" [style.flex-grow]="positivos"></span>
+                <span class="coverage-tone-segment neutral" [style.flex-grow]="neutros"></span>
+                <span class="coverage-tone-segment negative" [style.flex-grow]="negativos"></span>
               </div>
-              <dl class="topic-sentiment-legend" aria-label="Distribución de las publicaciones clasificadas">
-                <div class="positive">
-                  <dt>Positivo</dt>
-                  <dd><strong>{{ porcentajePositivo }}%</strong><span>{{ positivos | number }}</span></dd>
+              <dl class="coverage-tone-legend" aria-label="Distribución de las publicaciones clasificadas">
+                <div>
+                  <dt><span class="coverage-tone-dot positive" aria-hidden="true"></span>Positivo</dt>
+                  <dd><strong>{{ porcentajePositivo }}%</strong><span>{{ positivos | number }} {{ positivos === 1 ? 'publicación' : 'publicaciones' }}</span></dd>
                 </div>
-                <div class="neutral">
-                  <dt>Neutro</dt>
-                  <dd><strong>{{ porcentajeNeutro }}%</strong><span>{{ neutros | number }}</span></dd>
+                <div>
+                  <dt><span class="coverage-tone-dot neutral" aria-hidden="true"></span>Neutro</dt>
+                  <dd><strong>{{ porcentajeNeutro }}%</strong><span>{{ neutros | number }} {{ neutros === 1 ? 'publicación' : 'publicaciones' }}</span></dd>
                 </div>
-                <div class="negative">
-                  <dt>Negativo</dt>
-                  <dd><strong>{{ porcentajeNegativo }}%</strong><span>{{ negativos | number }}</span></dd>
+                <div>
+                  <dt><span class="coverage-tone-dot negative" aria-hidden="true"></span>Negativo</dt>
+                  <dd><strong>{{ porcentajeNegativo }}%</strong><span>{{ negativos | number }} {{ negativos === 1 ? 'publicación' : 'publicaciones' }}</span></dd>
                 </div>
               </dl>
             </ng-container>
             <ng-template #noSentiment>
-              <p class="topic-note">Sin datos de sentimiento para esta selección.</p>
+              <p class="coverage-note">Sin datos de sentimiento para esta selección.</p>
             </ng-template>
           </section>
         </div>
       </ng-container>
     </section>
+
+    <app-ai-summary *ngIf="summaryScope" class="topic-summary" [scope]="summaryScope" [autoGenerate]="true"></app-ai-summary>
 
     <section class="topic-publications" aria-labelledby="publications-title">
       <header class="topic-publications-heading">

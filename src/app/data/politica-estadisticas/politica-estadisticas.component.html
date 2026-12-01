@@ -50,15 +50,12 @@
   <!-- KPIS -->
   <!-- ============================================== -->
 
-  <section data-statistics-section="summary" class="metrics-grid" aria-label="Indicadores principales">
+  <section data-statistics-section="summary" class="dashboard-metrics" aria-label="Indicadores principales">
 
     <!-- PUBLICACIONES -->
-    <article class="metric-card nv-quiet-surface">
+    <article class="dashboard-metric">
       <div class="metric-top">
         <span class="metric-label">Publicaciones</span>
-        <span class="metric-icon">
-          <span class="material-icons">article</span>
-        </span>
       </div>
 
       <div class="metric-value" *ngIf="!loadingResumen">
@@ -83,14 +80,11 @@
 
     <!-- COMENTARIOS PRO -->
     <article
-      class="metric-card nv-quiet-surface"
-      [class.metric-card--locked]="!accessLoading && !canViewReplies">
+      class="dashboard-metric"
+      [class.dashboard-metric--locked]="!accessLoading && !canViewReplies">
 
       <div class="metric-top">
         <span class="metric-label">Comentarios</span>
-        <span class="metric-icon">
-          <span class="material-icons">forum</span>
-        </span>
       </div>
 
       <ng-container *ngIf="!accessLoading && canViewReplies">
@@ -123,15 +117,12 @@
     </article>
 
     <!-- TÓPICOS -->
-    <article class="metric-card metric-card--accent">
+    <article class="dashboard-metric dashboard-metric--accent">
       <div class="metric-top">
         <span class="metric-label">
           Tópicos principales
         </span>
 
-        <span class="metric-icon metric-icon--accent">
-          <span class="material-icons">topic</span>
-        </span>
       </div>
 
       <div class="metric-value" *ngIf="!loadingTopicos">
@@ -143,13 +134,10 @@
     </article>
 
     <!-- MEDIOS -->
-    <article class="metric-card nv-quiet-surface">
+    <article class="dashboard-metric">
       <div class="metric-top">
         <span class="metric-label">Medios analizados</span>
 
-        <span class="metric-icon">
-          <span class="material-icons">alternate_email</span>
-        </span>
       </div>
 
       <div class="metric-value">

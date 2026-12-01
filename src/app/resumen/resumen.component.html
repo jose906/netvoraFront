@@ -1,18 +1,23 @@
-<section class="nv-page">
-  <header class="nv-page-heading nv-banner">
-    <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
-    <h1>Detalle de la publicación</h1>
+<main class="nv-page publication-detail" aria-labelledby="publication-title">
+  <header class="nv-page-heading nv-banner publication-masthead">
+    <h1 id="publication-title">Detalle de la publicación</h1>
+    <button type="button" class="nv-button nv-banner-action" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver
+    </button>
   </header>
-  <div class="detalle-container nv-quiet-surface">
-    <ng-container *ngIf="dato as publicacion; else sinPublicacion">
-      <p *ngIf="publicacion.categoria?.[0]"><strong>Categoría:</strong> {{ publicacion.categoria[0] }}</p>
-      <p *ngIf="publicacion.texto">{{ publicacion.texto }}</p>
-      <p *ngIf="publicacion.url_web">
-        <a [href]="publicacion.url_web" target="_blank" rel="noopener noreferrer">Abrir publicación original</a>
-      </p>
-      <app-ai-summary *ngIf="publicacion.tweetid" [tweetid]="publicacion.tweetid"></app-ai-summary>
-    </ng-container>
-    <ng-template #sinPublicacion><p>Selecciona una publicación para ver su detalle.</p></ng-template>
-    <button type="button" class="nv-button" (click)="goBack()">Volver</button>
-  </div>
-</section>
+
+  <article class="publication-content" *ngIf="dato as publicacion; else sinPublicacion">
+    <p class="publication-category" *ngIf="publicacion.categoria?.[0]">
+      Categoría <strong>{{ publicacion.categoria[0] }}</strong>
+    </p>
+    <p class="publication-copy" *ngIf="publicacion.texto">{{ publicacion.texto }}</p>
+    <a *ngIf="publicacion.url_web" class="publication-original" [href]="publicacion.url_web"
+      target="_blank" rel="noopener noreferrer">
+      Abrir publicación original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    </a>
+    <app-ai-summary *ngIf="publicacion.tweetid" [tweetid]="publicacion.tweetid"></app-ai-summary>
+  </article>
+  <ng-template #sinPublicacion>
+    <p class="publication-empty">Selecciona una publicación para ver su detalle.</p>
+  </ng-template>
+</main>

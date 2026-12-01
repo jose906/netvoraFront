@@ -5,9 +5,12 @@
     <router-outlet></router-outlet>
   </div>
   <ng-container *ngIf="(sub$ | async) as st">
-    <div *ngIf="showRenewalWarning(st)" class="sub-warning">
-      ⚠️ Tu plan vence en {{ st.subscription.days_left }} días ({{ st.subscription.end_date }}).
-      <a routerLink="/perfil">Renovar ahora</a>
+    <div *ngIf="showRenewalWarning(st)" class="sub-warning" role="status">
+      <i class="fa-regular fa-clock" aria-hidden="true"></i>
+      <div>
+        Tu plan vence en {{ st.subscription.days_left }} días ({{ st.subscription.end_date }}).
+        <a routerLink="/perfil">Renovar ahora</a>
+      </div>
     </div>
   </ng-container>
 </div>

@@ -1,15 +1,9 @@
-<!-- =========================================================
-     NAVEGACIÓN DE CATEGORÍAS
-========================================================= -->
+<main class="page nv-page" aria-labelledby="saved-title">
+  <header class="nv-page-heading nv-banner">
+    <h1 id="saved-title">Publicaciones guardadas</h1>
+  </header>
 
-<header class="top-menu">
-  <div class="top-menu-inner">
-
-    <div class="category-nav-label">
-      <mat-icon>bookmark</mat-icon>
-      <span>Guardados</span>
-    </div>
-
+  <div class="top-menu">
     <nav
       class="menu-items"
       aria-label="Categorías de publicaciones guardadas"
@@ -21,7 +15,6 @@
         [class.is-active]="activeCategory === 'inicio'"
         [attr.aria-pressed]="activeCategory === 'inicio'"
       >
-        <mat-icon>apps</mat-icon>
         <span>Todos</span>
       </button>
 
@@ -134,101 +127,10 @@
       </button>
 
     </nav>
-
   </div>
-</header>
 
-
-<!-- =========================================================
-     PAGE
-========================================================= -->
-
-<main class="page nv-page">
-
-  <!-- =======================================================
-       HERO
-  ======================================================== -->
-
-  <header class="hero-v3 nv-page-heading nv-banner">
-
-    <div class="hero-main">
-
-      <div class="hero-content">
-
-
-        <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
-        <h1 class="hero-title">Publicaciones guardadas</h1>
-
-
-        <p class="hero-subtitle">
-          Vuelve a tus publicaciones y notas.
-        </p>
-
-      </div>
-
-
-      <div class="hero-context nv-banner-context">
-
-        <span class="context-label">
-          Vista actual
-        </span>
-
-        <strong>
-          {{ activeCategory === 'inicio' ? 'Todos los guardados' : (activeCategory | titlecase) }}
-        </strong>
-
-        <span class="context-count" *ngIf="!cargando">
-          {{ datos.length }} publicaciones en esta página
-        </span>
-
-      </div>
-
-    </div>
-
-  </header>
-
-
-  <!-- =======================================================
-       FILTROS
-  ======================================================== -->
-
-  <section class="filters-section nv-quiet-surface">
-
-    <div class="filters-header">
-
-      <div class="filters-title">
-
-        <div class="filters-icon">
-          <mat-icon>tune</mat-icon>
-        </div>
-
-        <div>
-          <h2>Filtrar publicaciones</h2>
-
-          <p>
-            Encuentra rápidamente contenido dentro de tus guardados.
-          </p>
-        </div>
-
-      </div>
-
-
-      <div class="filter-context">
-
-        <span class="filter-context-label">
-          Categoría
-        </span>
-
-        <strong>
-          {{ activeCategory === 'inicio' ? 'Todas' : (activeCategory | titlecase) }}
-        </strong>
-
-      </div>
-
-    </div>
-
-
-    <div class="filters-row">
+  <section class="nv-filter-panel" aria-label="Filtros de publicaciones guardadas">
+    <div class="nv-filter-grid">
 
       <!-- FECHAS -->
 
@@ -317,26 +219,10 @@
 
       <!-- BOTONES -->
 
-      <div class="filter-buttons">
+      <div class="nv-filter-actions">
 
-        <button
-          mat-flat-button
-          class="filter-btn filter-btn-primary"
-          (click)="filtrar()"
-        >
-          <mat-icon>search</mat-icon>
-          <span>Buscar</span>
-        </button>
-
-
-        <button
-          mat-stroked-button
-          class="filter-btn filter-btn-secondary"
-          (click)="limpiar()"
-          matTooltip="Limpiar filtros"
-        >
-          <mat-icon>refresh</mat-icon>
-        </button>
+        <button type="button" class="nv-button" (click)="filtrar()">Buscar</button>
+        <button type="button" class="nv-button saved-clear-button" (click)="limpiar()">Limpiar</button>
 
       </div>
 
@@ -385,25 +271,10 @@
     <!-- CABECERA LISTADO -->
 
     <div class="results-header">
-
-      <div>
-
-        <span class="results-eyebrow">
-          Resultados
-        </span>
-
-        <h2>
-          Publicaciones guardadas
-        </h2>
-
-      </div>
-
-
+      <h2>Resultados</h2>
       <span class="results-count">
-        {{ datos.length }}
-        {{ datos.length === 1 ? 'resultado' : 'resultados' }}
+        {{ datos.length | number }} {{ datos.length === 1 ? 'publicación' : 'publicaciones' }} en esta página
       </span>
-
     </div>
 
 

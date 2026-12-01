@@ -1,10 +1,23 @@
+<div class="page nv-page">
 
-<!-- ==========================================
-     MENÚ DE CATEGORÍAS
-=========================================== -->
+  <!-- ========================================
+       ENCABEZADO
+  ========================================= -->
 
-<header class="top-menu">
-  <nav class="menu-items" aria-label="Secciones de monitoreo">
+  <section class="admin-heading nv-page-heading nv-banner">
+    <div>
+
+      <h1>Revisión de publicaciones</h1>
+
+      <p>
+        Consulta, verifica y corrige la clasificación
+        de las publicaciones monitoreadas.
+      </p>
+    </div>
+
+  </section>
+
+  <nav class="top-menu" aria-label="Secciones de monitoreo">
 
     <button
       *ngFor="let category of categoryTabs; trackBy: trackByCategory"
@@ -18,31 +31,6 @@
     </button>
 
   </nav>
-</header>
-
-<div class="page nv-page">
-
-  <!-- ========================================
-       ENCABEZADO
-  ========================================= -->
-
-  <section class="admin-heading nv-page-heading nv-banner">
-    <div>
-
-      <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
-      <h1>Revisión de publicaciones</h1>
-
-      <p>
-        Consulta, verifica y corrige la clasificación
-        de las publicaciones monitoreadas.
-      </p>
-    </div>
-
-    <div class="current-context nv-banner-context">
-      <span>Vista actual</span>
-      <strong>{{ activeOption.label }}</strong>
-    </div>
-  </section>
 
   <!-- ========================================
        FILTROS
@@ -241,20 +229,15 @@
     <div class="results-header">
 
       <div>
-        <span class="section-kicker">
-          RESULTADOS
-        </span>
-
         <h2>{{ activeOption.label }}</h2>
 
         <p>
-          {{ datos.length }} publicaciones mostradas
-          en esta página.
+          {{ datos.length | number }} {{ datos.length === 1 ? 'publicación' : 'publicaciones' }} en esta página.
         </p>
       </div>
 
       <div class="results-page">
-        <span>PÁGINA</span>
+        <span>Página</span>
         <strong>{{ currentPage }}</strong>
       </div>
 

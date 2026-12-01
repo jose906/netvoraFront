@@ -48,109 +48,34 @@
        HEADER
   ====================================================== -->
 
-  <header class="page-header nv-page-heading nv-banner">
-
-    <div class="page-heading">
-
-      <div class="heading-row">
-
-        <div>
-
-          <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
-          <h1>
-            Fuentes de monitoreo
-          </h1>
-
-          <p>
-            Elige qué cuentas se incluyen en el análisis.
-          </p>
-
-        </div>
-
-
-        <button
-          type="button"
-          class="add-source-button nv-banner-action"
-          (click)="openSourceDrawer()"
-        >
-
-          <span class="button-plus">
-            +
-          </span>
-
-          <span>
-            Agregar fuente
-          </span>
-
-          <span
-            class="button-pro"
-            *ngIf="
-              !accessLoading &&
-              !canManageXUsers
-            "
-          >
-            PRO
-          </span>
-
-        </button>
-
+  <header class="sources-header">
+    <div class="page-header nv-page-heading nv-banner heading-row">
+      <div>
+        <h1>Fuentes de monitoreo</h1>
+        <p>Elige qué cuentas se incluyen en el análisis.</p>
       </div>
 
-
-      <!-- =================================================
-           STATUS LINE
-      ================================================== -->
-
-      <div class="overview-line nv-banner-meta">
-
-        <div class="overview-item">
-
-          <span class="live-dot"></span>
-
-          <strong>
-            {{ totalFollowing }}
-          </strong>
-
-          <span>
-            monitoreadas
-          </span>
-
-        </div>
-
-        <span class="overview-divider"></span>
-
-        <div class="overview-item">
-
-          <strong>
-            {{ totalUsers }}
-          </strong>
-
-          <span>
-            disponibles
-          </span>
-
-        </div>
-
-        <ng-container *ngIf="!accessLoading && !isAdmin">
-          <span class="overview-divider"></span>
-
-          <div class="overview-item">
-
-            <span>
-              Plan
-            </span>
-
-            <strong class="plan-name">
-              {{ planDisplayName }}
-            </strong>
-
-          </div>
-        </ng-container>
-
-      </div>
-
+      <button type="button" class="add-source-button nv-banner-action" (click)="openSourceDrawer()">
+        <span class="button-plus" aria-hidden="true">+</span>
+        <span>Agregar fuente</span>
+        <span class="button-pro" *ngIf="!accessLoading && !canManageXUsers">Plan Pro</span>
+      </button>
     </div>
 
+    <dl class="source-overview">
+      <div>
+        <dt>Cuentas monitoreadas</dt>
+        <dd>{{ totalFollowing | number }}</dd>
+      </div>
+      <div>
+        <dt>Cuentas disponibles</dt>
+        <dd>{{ totalUsers | number }}</dd>
+      </div>
+      <div class="source-overview-plan" *ngIf="!accessLoading && !isAdmin">
+        <dt>Plan</dt>
+        <dd>{{ planDisplayName }}</dd>
+      </div>
+    </dl>
   </header>
 
 
@@ -201,12 +126,13 @@
       </div>
 
 
-      <div class="filters">
+      <div class="source-filters" role="group" aria-label="Tipo de fuente">
 
         <button
           type="button"
           class="filter-button"
           [class.active]="selectedTipo === 'todos'"
+          [attr.aria-pressed]="selectedTipo === 'todos'"
           (click)="changeTipo('todos')"
         >
           Todos
@@ -217,6 +143,7 @@
           type="button"
           class="filter-button"
           [class.active]="selectedTipo === 'medio'"
+          [attr.aria-pressed]="selectedTipo === 'medio'"
           (click)="changeTipo('medio')"
         >
           Medios
@@ -227,6 +154,7 @@
           type="button"
           class="filter-button"
           [class.active]="selectedTipo === 'persona'"
+          [attr.aria-pressed]="selectedTipo === 'persona'"
           (click)="changeTipo('persona')"
         >
           Personas
@@ -237,6 +165,7 @@
           type="button"
           class="filter-button"
           [class.active]="selectedTipo === 'entidad'"
+          [attr.aria-pressed]="selectedTipo === 'entidad'"
           (click)="changeTipo('entidad')"
         >
           Entidades

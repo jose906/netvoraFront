@@ -42,7 +42,7 @@ interface PulseData {
 @Component({
   selector: 'app-categoria',
   templateUrl: './categoria.component.html',
-  styleUrl: './categoria.component.css'
+  styleUrls: ['./categoria.component.css', '../utils/coverage-layout.css']
 })
 export class CategoriaComponent implements OnInit, OnDestroy {
 

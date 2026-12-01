@@ -1,33 +1,31 @@
 <main class="nv-page topic-page topic-catalog" aria-labelledby="catalog-title">
   <header class="nv-banner topic-hero">
     <div>
-      <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
       <h1 id="catalog-title">{{ onlyNew ? 'Nuevos temas' : 'Explorar tópicos' }}</h1>
-      <p *ngIf="!onlyNew">Consulta el volumen de publicaciones y las fechas de detección de cada tópico.</p>
       <ng-container *ngIf="onlyNew">
         <p>Temas con publicaciones en la fecha seleccionada y sin actividad el día anterior.</p>
-        <ul class="catalog-scope" aria-label="Filtros del día">
-          <li *ngIf="day">
-            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-            <time [attr.datetime]="day">{{ day | date:'dd/MM/yyyy':'UTC' }}</time>
-          </li>
-          <li>
-            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
-            {{ accountIds.length ? (accountIds.length | number) + (accountIds.length === 1 ? ' medio' : ' medios') : 'Todos los medios' }}
-          </li>
-        </ul>
       </ng-container>
+      <ul *ngIf="onlyNew || (!state.loading && !state.error)" class="catalog-scope" aria-label="Cobertura del catálogo">
+        <li *ngIf="onlyNew && day">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+          <time [attr.datetime]="day">{{ day | date:'dd/MM/yyyy':'UTC' }}</time>
+        </li>
+        <li *ngIf="onlyNew">
+          <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
+          {{ accountIds.length ? (accountIds.length | number) + (accountIds.length === 1 ? ' medio' : ' medios') : 'Todos los medios' }}
+        </li>
+        <li *ngIf="!state.loading && !state.error">
+          <i class="fa-solid fa-list" aria-hidden="true"></i>
+          {{ state.topics.length | number }} {{ state.topics.length === 1 ? 'tópico' : 'tópicos' }}
+        </li>
+      </ul>
     </div>
     <div class="catalog-hero-aside">
-      <div *ngIf="!state.loading && !state.error" class="catalog-total">
-        <strong>{{ state.topics.length | number }}</strong>
-        <span>{{ onlyNew ? 'Temas del día' : 'Tópicos en el catálogo' }}</span>
-      </div>
-      <a *ngIf="onlyNew; else topicFeed" class="topic-hero-link" routerLink="/explorar-topicos">
+      <a *ngIf="onlyNew; else topicFeed" class="topic-hero-link nv-banner-action" routerLink="/explorar-topicos">
         Ver todos los tópicos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       </a>
       <ng-template #topicFeed>
-        <a class="topic-hero-link" routerLink="/topics">
+        <a class="topic-hero-link nv-banner-action" routerLink="/topics">
           Tópicos emergentes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </ng-template>
@@ -97,7 +95,6 @@
              [queryParams]="onlyNew ? { fecha: day || null, medios: accountIds.join(',') || null } : { periodo: 'todo' }"
              [state]="{ topic_id: topic.topic_id, topic_name: topic.topic_name }">
             <span class="catalog-name">
-              <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
               <strong>{{ topic.topic_name }}</strong>
             </span>
             <span class="catalog-volume">

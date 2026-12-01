@@ -1,220 +1,73 @@
-
-<div class="page nv-page nv-explore-page">
-
-  <!-- ENCABEZADO -->
-  <header class="signal-hero nv-feed-heading">
-    <div class="signal-hero-top nv-page-heading nv-banner">
-
-      <div class="signal-heading">
-        <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
-        <h1>Entidades públicas</h1>
-
-        <p class="signal-description">
-          Actividad y comentarios en cuentas institucionales.
-        </p>
-      </div>
+<main class="page nv-page nv-explore-page" aria-labelledby="coverage-title">
+  <header class="nv-banner coverage-masthead" [class.coverage-masthead-connected]="!cargandoPulse && !errorPulse">
+    <div>
+      <h1 id="coverage-title">Entidades públicas</h1>
+      <p>Actividad y comentarios en cuentas institucionales.</p>
     </div>
-
-    <!-- NETVORA PULSE -->
-    <section class="signal-pulse">
-
-      <!-- RESUMEN -->
-      <div class="pulse-summary">
-        <div class="pulse-section-head">
-          <div>
-            <h2>Estado institucional</h2>
-          </div>
-
-          <span *ngIf="cargandoPulse" class="nv-loading-state" role="status"><span class="nv-sr-only">Cargando actividad…</span></span>
-        </div>
-
-        <div class="pulse-metrics">
-
-          <div class="pulse-metric">
-            <span class="pulse-metric-label">
-              PUBLICACIONES
-            </span>
-            <strong class="pulse-metric-value">
-              {{ totalPublicaciones | number }}
-            </strong>
-            <span class="pulse-metric-caption">
-              En el período
-            </span>
-          </div>
-
-          <div class="pulse-metric">
-            <span class="pulse-metric-label">
-              ENTIDADES
-            </span>
-            <strong class="pulse-metric-value">
-              {{ totalEntidades | number }}
-            </strong>
-            <span class="pulse-metric-caption">
-              Con actividad
-            </span>
-          </div>
-
-          <div class="pulse-metric">
-            <span class="pulse-metric-label">
-              COMENTARIOS
-            </span>
-            <strong class="pulse-metric-value">
-              {{ totalComentarios | number }}
-            </strong>
-            <span class="pulse-metric-caption">
-              Reacción acumulada
-            </span>
-          </div>
-
-          <div class="pulse-metric">
-            <span class="pulse-metric-label">
-              TONO DOMINANTE
-            </span>
-
-            <strong
-              class="pulse-metric-value pulse-tone"
-              [class.positive]="sentimientoDominante.toLowerCase() === 'positivo'"
-              [class.negative]="sentimientoDominante.toLowerCase() === 'negativo'"
-              [class.neutral]="sentimientoDominante.toLowerCase() === 'neutro'">
-              {{ sentimientoDominante }}
-            </strong>
-
-            <span class="pulse-metric-caption">
-              Según publicaciones
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ACTIVIDAD -->
-      <div class="pulse-activity">
-        <div class="pulse-block-head">
-          <div>
-            <span class="pulse-block-kicker">ACTIVIDAD</span>
-            <h3>Actividad institucional</h3>
-          </div>
-
-          <div class="pulse-average">
-            <strong>{{ pulseAverage7d | number }}</strong>
-            <span>promedio/día</span>
-          </div>
-        </div>
-
-        <div
-          class="pulse-chart"
-          *ngIf="pulseActivity.length > 0">
-
-          <div
-            class="pulse-bar-column"
-            *ngFor="let item of pulseActivity">
-
-            <span class="pulse-bar-value">
-              {{ item.total }}
-            </span>
-
-            <div class="pulse-bar-track">
-              <div
-                class="pulse-bar"
-                [style.height.%]="getPulseHeight(item.total)">
-              </div>
-            </div>
-
-            <span class="pulse-bar-date">
-              {{ formatPulseDate(item.date) }}
-            </span>
-          </div>
-        </div>
-
-        <div
-          class="pulse-chart-empty"
-          *ngIf="!cargandoPulse && pulseActivity.length === 0">
-          Sin actividad disponible.
-        </div>
-      </div>
-
-      <!-- SENTIMIENTO -->
-      <div class="pulse-sentiment">
-        <div class="pulse-block-head">
-          <div>
-            <span class="pulse-block-kicker">
-              SENTIMIENTO
-            </span>
-            <h3>Distribución</h3>
-          </div>
-        </div>
-
-        <div class="sentiment-row">
-          <div class="sentiment-row-top">
-            <div class="sentiment-name">
-              <span class="sentiment-dot positive"></span>
-              Positivo
-            </div>
-            <strong>{{ porcentajePositivo }}%</strong>
-          </div>
-
-          <div class="sentiment-track">
-            <div
-              class="sentiment-fill positive"
-              [style.width.%]="porcentajePositivo">
-            </div>
-          </div>
-
-          <span class="sentiment-count">
-            {{ positivos | number }} publicaciones
-          </span>
-        </div>
-
-        <div class="sentiment-row">
-          <div class="sentiment-row-top">
-            <div class="sentiment-name">
-              <span class="sentiment-dot neutral"></span>
-              Neutro
-            </div>
-            <strong>{{ porcentajeNeutro }}%</strong>
-          </div>
-
-          <div class="sentiment-track">
-            <div
-              class="sentiment-fill neutral"
-              [style.width.%]="porcentajeNeutro">
-            </div>
-          </div>
-
-          <span class="sentiment-count">
-            {{ neutros | number }} publicaciones
-          </span>
-        </div>
-
-        <div class="sentiment-row">
-          <div class="sentiment-row-top">
-            <div class="sentiment-name">
-              <span class="sentiment-dot negative"></span>
-              Negativo
-            </div>
-            <strong>{{ porcentajeNegativo }}%</strong>
-          </div>
-
-          <div class="sentiment-track">
-            <div
-              class="sentiment-fill negative"
-              [style.width.%]="porcentajeNegativo">
-            </div>
-          </div>
-
-          <span class="sentiment-count">
-            {{ negativos | number }} publicaciones
-          </span>
-        </div>
-      </div>
-
-      <div
-        class="pulse-error nv-error-state"
-        *ngIf="!cargandoPulse && errorPulse" role="alert">
-        {{ errorPulse }}
-      </div>
-
-    </section>
   </header>
+
+  <div *ngIf="cargandoPulse" class="nv-loading-state coverage-feedback" role="status">Cargando cobertura…</div>
+  <div *ngIf="!cargandoPulse && errorPulse" class="nv-error-state coverage-feedback" role="alert">{{ errorPulse }}</div>
+
+  <ng-container *ngIf="!cargandoPulse && !errorPulse">
+    <dl class="coverage-metrics coverage-metrics-connected" aria-label="Indicadores de cobertura">
+      <div><dt>Publicaciones</dt><dd>{{ totalPublicaciones | number }}</dd></div>
+      <div><dt>Entidades con actividad</dt><dd>{{ totalEntidades | number }}</dd></div>
+      <div><dt>Comentarios</dt><dd>{{ totalComentarios | number }}</dd></div>
+      <div>
+        <dt>Tono dominante</dt>
+        <dd class="coverage-tone" [attr.data-tone]="sentimientoDominante.toLowerCase()">{{ sentimientoDominante }}</dd>
+      </div>
+    </dl>
+
+    <div class="coverage-insights">
+      <section aria-labelledby="coverage-activity-title">
+        <header class="coverage-insight-heading">
+          <h2 id="coverage-activity-title">Actividad de los últimos 7 días</h2>
+          <span *ngIf="pulseActivity.length" class="coverage-average"><strong>{{ pulseAverage7d | number }}</strong> por día</span>
+        </header>
+        <ul *ngIf="pulseActivity.length; else noActivity" class="coverage-chart"
+          [style.--coverage-days]="pulseActivity.length" aria-label="Publicaciones por día">
+          <li *ngFor="let item of pulseActivity">
+            <strong>{{ item.total | number }}</strong>
+            <span class="coverage-chart-track" aria-hidden="true">
+              <span [style.height.%]="getPulseHeight(item.total)"></span>
+            </span>
+            <time [attr.datetime]="item.date">{{ formatPulseDate(item.date) }}</time>
+          </li>
+        </ul>
+        <ng-template #noActivity>
+          <p class="coverage-note">Sin actividad registrada en los últimos 7 días.</p>
+        </ng-template>
+      </section>
+
+      <section class="coverage-sentiment" aria-labelledby="coverage-sentiment-title">
+        <h2 id="coverage-sentiment-title">Tono de las publicaciones</h2>
+        <p class="coverage-note">{{ totalSentimientos | number }} de {{ totalPublicaciones | number }} publicaciones tienen un tono asignado</p>
+        <ng-container *ngIf="totalSentimientos">
+          <div class="coverage-tone-bar" aria-hidden="true">
+          <div class="coverage-tone-segment positive" [style.flex-grow]="positivos"></div>
+          <div class="coverage-tone-segment neutral" [style.flex-grow]="neutros"></div>
+          <div class="coverage-tone-segment negative" [style.flex-grow]="negativos"></div>
+          </div>
+          <dl class="coverage-tone-legend" aria-label="Distribución de las publicaciones clasificadas">
+          <div>
+            <dt><span class="coverage-tone-dot positive" aria-hidden="true"></span>Positivo</dt>
+            <dd><strong>{{ porcentajePositivo }}%</strong><span>{{ positivos | number }} {{ positivos === 1 ? 'publicación' : 'publicaciones' }}</span></dd>
+          </div>
+          <div>
+            <dt><span class="coverage-tone-dot neutral" aria-hidden="true"></span>Neutro</dt>
+            <dd><strong>{{ porcentajeNeutro }}%</strong><span>{{ neutros | number }} {{ neutros === 1 ? 'publicación' : 'publicaciones' }}</span></dd>
+          </div>
+          <div>
+            <dt><span class="coverage-tone-dot negative" aria-hidden="true"></span>Negativo</dt>
+            <dd><strong>{{ porcentajeNegativo }}%</strong><span>{{ negativos | number }} {{ negativos === 1 ? 'publicación' : 'publicaciones' }}</span></dd>
+          </div>
+          </dl>
+        </ng-container>
+      </section>
+    </div>
+  </ng-container>
 
   <!-- FILTROS -->
   <section class="nv-filter-panel" aria-label="Filtros de publicaciones">
@@ -685,4 +538,4 @@
     </button>
   </nav>
 
-</div>
+</main>

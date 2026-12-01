@@ -7,7 +7,7 @@
       </option>
     </select>
   </label>
-  <button type="button" (click)="open()">Ver publicaciones</button>
+  <button type="button" class="evidence-open" (click)="open()">Ver publicaciones</button>
   <div class="evidence-secondary-actions">
     <button type="button" [attr.aria-expanded]="showTable" (click)="showTable = !showTable">{{ showTable ? 'Ocultar tabla' : 'Ver tabla' }}</button>
     <button type="button" (click)="exportCsv()">Descargar CSV</button>
@@ -24,7 +24,7 @@
   </table>
 </div>
 <div #detailsAnchor></div>
-<section class="evidence-panel" *ngIf="active" aria-label="Detalle de publicaciones">
+<section class="evidence-results" *ngIf="active" aria-label="Detalle de publicaciones">
   <div class="evidence-heading">
     <div><h3>{{ selection.entity || entity ? 'Publicaciones que mencionan a ' + (selection.entity || entity) : 'Publicaciones' }}</h3><p>{{ selection.bucket || 'Fechas elegidas' }}<span *ngIf="selection.label"> · {{ selection.label }}</span></p></div>
     <button type="button" (click)="close()">Cerrar detalle</button>

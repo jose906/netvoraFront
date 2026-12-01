@@ -19,17 +19,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 26px;
+  gap: 16px 24px;
   overflow: hidden;
-  padding: clamp(22px, 4.2cqi, 52px);
+  padding: var(--theme-masthead-block) var(--theme-masthead-inset);
 }
 
 .topic-hero h1 {
   margin: 0;
   color: inherit;
-  font: 750 clamp(1.95rem, 4.5cqi, 3.6rem)/1.06 var(--theme-font);
+  font: 750 var(--theme-title-size)/1.08 var(--theme-font);
   letter-spacing: -.048em;
-  text-wrap: balance;
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 
@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 44px;
+  min-height: var(--theme-control-height);
   padding: 0 14px;
   border: 1px solid #b6a0d474;
   border-radius: 8px;
@@ -107,7 +107,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--theme-control-height);
   padding: 0 14px;
   border: 1px solid var(--topic-line);
   border-radius: 8px;

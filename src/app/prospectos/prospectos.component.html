@@ -1,17 +1,14 @@
 <div class="crm-page nv-page">
   <header class="crm-header nv-page-heading nv-banner">
-    <div class="crm-brand">
-      <div>
-        <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
-        <h1>Prospectos</h1>
-        <p>Organizá tus contactos comerciales y sus primeros correos.</p>
-      </div>
+    <div>
+      <h1>Prospectos</h1>
+      <p>Contactos comerciales y seguimiento por correo.</p>
     </div>
     <div class="crm-header-actions">
-      <button type="button" class="crm-btn crm-secondary" (click)="abrirImportacion()">
+      <button type="button" class="crm-btn crm-banner-secondary" (click)="abrirImportacion()">
         <mat-icon>upload_file</mat-icon> Importar archivo
       </button>
-      <button type="button" class="crm-btn crm-primary" [disabled]="guardando" (click)="nuevo()">
+      <button type="button" class="crm-btn nv-banner-action" [disabled]="guardando" (click)="nuevo()">
         <mat-icon>person_add</mat-icon> Agregar prospecto
       </button>
     </div>
@@ -25,8 +22,7 @@
 
   <section class="crm-panel nv-quiet-surface" *ngIf="formularioAbierto">
     <div class="crm-panel-title">
-      <div><h2>{{ editandoId === null ? 'Nuevo prospecto' : 'Editar prospecto' }}</h2>
-        <p>Registrá sus datos sin crear una cuenta de usuario.</p></div>
+      <h2>{{ editandoId === null ? 'Nuevo prospecto' : 'Editar prospecto' }}</h2>
       <button type="button" class="crm-icon-btn" aria-label="Cerrar formulario" [disabled]="guardando" (click)="cancelarEdicion()"><mat-icon>close</mat-icon></button>
     </div>
     <div class="crm-form-grid">
@@ -62,7 +58,7 @@
 
   <section class="crm-panel nv-quiet-surface">
     <div class="crm-panel-title crm-directory-title">
-      <div><h2>Directorio comercial</h2><p *ngIf="!cargando && !errorLista">{{ total }} contactos</p></div>
+      <div><h2>Directorio comercial</h2><p *ngIf="!cargando && !errorLista">{{ total | number }} {{ total === 1 ? 'contacto' : 'contactos' }}</p></div>
       <button type="button" class="crm-btn crm-secondary" (click)="abrirCorreo()">
         <mat-icon>send</mat-icon> Enviar a pendientes
       </button>

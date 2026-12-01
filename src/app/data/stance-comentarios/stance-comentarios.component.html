@@ -127,7 +127,7 @@
             <span class="sv-dot" [style.backgroundColor]="colors[stance]" aria-hidden="true"></span>{{ labels[stance] }}
           </li>
         </ul>
-        <div class="sv-timeline" data-report-chart="Evolución de posturas"
+        <div class="sv-timeline-chart" data-report-chart="Evolución de posturas"
           [attr.data-report-note]="(analysisType === 'post' ? 'Por publicación' : 'Por tópico') + ' · ' +
             interval + (timelineDisplay === 'share' ? ' · A favor (verde), en contra (rojo), mixto (ámbar), neutral (gris) y no claro (violeta).' : ' · Volumen de evaluaciones.')"
           *ngIf="!loadingTimeline && timeline.length; else svNoTimeline">

@@ -165,10 +165,10 @@
   display: flex;
   align-items: center;
 
-  color: #6b7686;
+  color: var(--nv-muted);
 
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 680;
 
   letter-spacing: 0.095em;
 
@@ -209,15 +209,14 @@
 
   text-decoration: none;
 
-  color: #475569;
+  color: var(--nv-text-soft);
 
   cursor: pointer;
 
   transition:
     background-color 120ms ease,
     border-color 120ms ease,
-    color 120ms ease,
-    transform 120ms ease;
+    color 120ms ease;
 }
 
 
@@ -237,12 +236,9 @@
 
   border-radius: 6px;
 
-  color: #64748b;
+  color: var(--nv-muted-light);
 
-  transition:
-    color 120ms ease,
-    background-color 120ms ease,
-    transform 120ms ease;
+  transition: color 120ms ease;
 }
 
 
@@ -264,7 +260,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 
-  font-size: 12.75px;
+  font-size: .8125rem;
 
   font-weight: 580;
 
@@ -277,9 +273,9 @@
 ======================================================== */
 
 .menu li > a:hover {
-  color: #1e293b;
+  color: var(--nv-primary-dark);
 
-  background: rgba(15, 23, 42, 0.04);
+  background: var(--theme-surface-soft);
 }
 
 
@@ -295,11 +291,11 @@
 .menu li.active > a,
 .menu li.router-link-active > a {
 
-  color: #5b21b6;
+  color: var(--nv-primary-dark);
 
   background: var(--nv-primary-soft);
 
-  border-color: rgba(109, 40, 217, 0.08);
+  border-color: var(--nv-primary-border);
 
   font-weight: 650;
 }
@@ -328,114 +324,6 @@
 .menu li.active > a .menu-icon,
 .menu li.router-link-active > a .menu-icon {
   color: var(--nv-primary);
-}
-
-
-/* ========================================================
-   TÓPICOS EMERGENTES
-======================================================== */
-
-.featured-menu-item {
-  margin-bottom: 2px;
-}
-
-/* NORMAL */
-.featured-menu-item > a {
-  min-height: 42px !important;
-  background: transparent !important;
-  border-color: transparent !important;
-}
-
-/* HOVER */
-.featured-menu-item > a:hover {
-  background: rgba(109, 40, 217, 0.055) !important;
-}
-
-/* ICONO */
-.topic-icon {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
-
-  border-radius: 7px;
-
-  color: #64748b;
-  background: rgba(15, 23, 42, 0.045);
-}
-
-.topic-icon i {
-  font-size: 11px;
-}
-
-/* CONTENIDO */
-.menu-label-wrapper {
-  flex: 1;
-  min-width: 0;
-
-  display: flex;
-  flex-direction: column;
-
-  gap: 1px;
-}
-
-.featured-menu-item .menu-label {
-  width: 100%;
-
-  color: #475569;
-
-  font-size: 12.5px;
-  font-weight: 620;
-}
-
-.menu-description {
-  color: #6b7686;
-
-  font-size: 9px;
-  font-weight: 500;
-
-  white-space: nowrap;
-}
-
-/* BADGE IA */
-.menu-new-badge {
-  padding: 2px 5px;
-
-  border-radius: 5px;
-
-  color: #64748b;
-  background: rgba(15, 23, 42, 0.045);
-
-  font-size: 7.5px;
-  font-weight: 800;
-}
-
-
-/* ========================================================
-   TÓPICOS SELECCIONADO
-======================================================== */
-
-.featured-menu-item.active > a {
-  color: #5b21b6;
-
-  background: rgba(109, 40, 217, 0.08) !important;
-
-  border-color: rgba(109, 40, 217, 0.08) !important;
-}
-
-.featured-menu-item.active .topic-icon {
-  color: #6d28d9;
-
-  background: rgba(109, 40, 217, 0.10);
-}
-
-.featured-menu-item.active .menu-label {
-  color: #5b21b6;
-  font-weight: 700;
-}
-
-.featured-menu-item.active .menu-new-badge {
-  color: #6d28d9;
-  background: rgba(109, 40, 217, 0.08);
 }
 
 
@@ -603,7 +491,7 @@ details[open] .chevron {
 .footer-action:focus-visible,
 .menu-toggle:focus-visible {
 
-  outline: 2px solid rgba(109, 40, 217, 0.45);
+  outline: 2px solid var(--theme-focus);
 
   outline-offset: 2px;
 }
@@ -620,12 +508,7 @@ details[open] .chevron {
 
   border-top: 1px solid var(--nv-border);
 
-  background:
-    linear-gradient(
-      180deg,
-      rgba(250, 250, 250, 0.85),
-      #fafafa
-    );
+  background: var(--theme-surface-soft);
 }
 
 
@@ -713,7 +596,7 @@ details[open] .chevron {
 
   color: #1e293b;
 
-  font-size: 11.5px;
+  font-size: .8125rem;
   font-weight: 650;
 
   line-height: 1.25;
@@ -727,7 +610,7 @@ details[open] .chevron {
 
   color: #6b7686;
 
-  font-size: 9.5px;
+  font-size: .6875rem;
   font-weight: 450;
 }
 
@@ -747,13 +630,13 @@ details[open] .chevron {
 
   border-radius: 5px;
 
-  color: #6d28d9;
+  color: var(--nv-primary-dark);
 
   background: rgba(109, 40, 217, 0.065);
 
   border: 1px solid rgba(109, 40, 217, 0.09);
 
-  font-size: 7.5px;
+  font-size: .5625rem;
   font-weight: 760;
 
   letter-spacing: 0.045em;
@@ -784,7 +667,7 @@ details[open] .chevron {
 .footer-action {
   min-width: 0;
 
-  min-height: 34px;
+  min-height: 38px;
 
   display: flex;
   align-items: center;
@@ -800,7 +683,7 @@ details[open] .chevron {
 
   font-family: inherit;
 
-  font-size: 10.5px;
+  font-size: .6875rem;
   font-weight: 600;
 
   cursor: pointer;
@@ -808,8 +691,7 @@ details[open] .chevron {
   transition:
     background-color 120ms ease,
     border-color 120ms ease,
-    color 120ms ease,
-    transform 120ms ease;
+    color 120ms ease;
 }
 
 
@@ -961,11 +843,6 @@ details[open] .chevron {
   }
 
 
-  .featured-menu-item > a {
-    min-height: 43px !important;
-  }
-
-
   .sidebar-footer {
     padding: 7px 9px;
   }
@@ -976,7 +853,7 @@ details[open] .chevron {
   .menu li > a,
   .dropdown-trigger,
   .footer-action {
-    min-height: 44px;
+    min-height: var(--theme-control-height);
   }
 }
 

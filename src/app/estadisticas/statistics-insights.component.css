@@ -1,18 +1,19 @@
 .insights {
   min-width: 0;
+  margin-block: 0 clamp(25px, 3cqi, 34px);
   color: var(--theme-text);
 }
 
 .insights header {
-  padding-left: 14px;
-  border-left: 3px solid var(--theme-primary);
-  margin-bottom: 18px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--theme-primary-border);
+  margin-bottom: 14px;
 }
 
 .insights h2, .insights h3 { margin: 0; }
 
 .insights h2 {
-  font-size: clamp(1.28rem, 2.1vw, 1.68rem);
+  font: 730 clamp(1.06rem, 2cqi, 1.35rem)/1.25 var(--theme-font);
   letter-spacing: -.025em;
 }
 
@@ -25,7 +26,7 @@
 
 .insights .period-note {
   border-radius: 8px;
-  background: var(--theme-primary-soft);
+  background: var(--theme-surface-soft);
   padding: 9px 13px;
   margin-bottom: 14px;
   color: var(--theme-text);
@@ -34,15 +35,11 @@
 .insights-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(16px, 2.5cqi, 28px);
 }
 
 .insights article {
   min-width: 0;
-  background: var(--theme-surface);
-  border: 1px solid var(--theme-line);
-  border-radius: 14px;
-  padding: clamp(13px, 2vw, 22px);
 }
 
 .insights h3 {
@@ -55,10 +52,14 @@
   min-width: 0;
   height: clamp(190px, 32cqi, 250px);
   margin: 12px 0;
+  border: 1px solid var(--theme-line);
+  border-radius: var(--theme-radius-card);
+  background: var(--theme-surface-soft);
 }
 
 .insights-chart > canvas {
   max-width: 100%;
+  border-radius: inherit;
 }
 
 .insights .insights-status {
@@ -73,6 +74,7 @@
 }
 
 .table-scroll {
+  max-width: 100%;
   overflow-x: auto;
   margin: 12px 0;
 }

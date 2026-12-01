@@ -45,16 +45,11 @@
   background: var(--theme-primary-dark);
 }
 
-.nv-dashboard-page :is(.metric-card, .analysis-card, .explore-main-card, .explore-secondary-card, .sv-card, .sv-kpi) {
+.nv-dashboard-page :is(.analysis-card, .explore-main-card, .explore-secondary-card, .sv-card) {
   min-width: 0;
   border-color: var(--theme-line);
   border-radius: var(--theme-radius-card);
   box-shadow: var(--theme-shadow);
-}
-
-.nv-dashboard-page :is(.metric-card--accent, .sv-kpi-accent) {
-  border-color: var(--theme-primary-border);
-  background: var(--theme-surface);
 }
 
 .nv-dashboard-page :is(.dashboard-notice, .sv-notice) {
@@ -112,41 +107,6 @@
   box-shadow: none;
 }
 
-.nv-dashboard-page :is(.metrics-grid, .sv-kpis) {
-  gap: 0;
-  margin: 16px 0 26px;
-  border: 1px solid var(--theme-line);
-  border-radius: var(--theme-radius-card);
-  background: var(--theme-surface);
-}
-
-.nv-dashboard-page .metrics-grid .metric-card,
-.nv-dashboard-page .sv-kpis .sv-kpi {
-  padding: clamp(12px, 2vw, 18px);
-  border: 0;
-  border-inline-end: 1px solid var(--theme-line);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.nv-dashboard-page .metrics-grid .metric-card:last-child,
-.nv-dashboard-page .sv-kpis .sv-kpi:last-child {
-  border-inline-end: 0;
-}
-
-.nv-dashboard-page .metrics-grid .metric-icon,
-.nv-dashboard-page .sv-kpis .sv-kpi-symbol {
-  background: transparent;
-  color: var(--theme-muted);
-}
-
-.nv-dashboard-page .metrics-grid .metric-value,
-.nv-dashboard-page .sv-kpis .sv-kpi strong {
-  font-size: clamp(22px, 3vw, 32px);
-  font-variant-numeric: tabular-nums;
-}
-
 .nv-dashboard-page :is(.analysis-card, .explore-main-card, .explore-secondary-card, .sv-card) {
   box-shadow: none;
 }
@@ -161,28 +121,19 @@
   font-size: 13px;
 }
 
-@media (max-width: 1000px) {
-  .nv-dashboard-page :is(.metrics-grid, .sv-kpis) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .nv-dashboard-page .metrics-grid .metric-card:nth-child(2),
-  .nv-dashboard-page .sv-kpis .sv-kpi:nth-child(2) {
-    border-inline-end: 0;
-  }
-
-  .nv-dashboard-page .metrics-grid .metric-card:nth-child(n + 3),
-  .nv-dashboard-page .sv-kpis .sv-kpi:nth-child(n + 3) {
-    border-block-start: 1px solid var(--theme-line);
-  }
-}
-
 .nv-dashboard-page :is(.chart-wrap, .replies-chart-visual, .wordcloud-body) {
   box-sizing: border-box;
   min-width: 0;
-  border: 1px solid #e5e7f2;
+  border: 1px solid var(--theme-line);
   border-radius: 14px;
-  background: var(--theme-surface);
+  background: var(--theme-surface-soft);
+}
+
+.nv-dashboard-page.breakdown-dashboard .activity-chart {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .nv-dashboard-page :is(.activity-chart, .analysis-card, .explore-main-card, .explore-secondary-card, .replies-chart-panel) {
@@ -233,16 +184,16 @@
   }
 }
 
-.nv-dashboard-page .replies-bar-segment.negative {
-  background: #b93949;
+.nv-dashboard-page :is(.replies-bar-segment.negative, .replies-bar-legend .negative i) {
+  background: #bf5966;
 }
 
-.nv-dashboard-page .replies-bar-segment.neutral {
-  background: #64748b;
+.nv-dashboard-page :is(.replies-bar-segment.neutral, .replies-bar-legend .neutral i) {
+  background: #927bb0;
 }
 
-.nv-dashboard-page .replies-bar-segment.positive {
-  background: #087e5d;
+.nv-dashboard-page :is(.replies-bar-segment.positive, .replies-bar-legend .positive i) {
+  background: #2a876c;
 }
 
 
@@ -275,38 +226,65 @@
   font-size: .8125rem;
 }
 
-.nv-dashboard-page.breakdown-dashboard .metrics-grid {
+.dashboard-metrics {
+  display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
   margin: 12px 0 24px;
-  border: 0;
-  background: transparent;
-}
-
-.nv-dashboard-page.breakdown-dashboard .metrics-grid .metric-card {
-  padding: 14px;
   border: 1px solid var(--theme-line);
   border-radius: var(--theme-radius-card);
+  overflow: clip;
+}
+
+.dashboard-metric {
+  min-width: 0;
+  padding: clamp(12px, 2.1cqi, 22px);
   background: var(--theme-surface);
 }
 
-.nv-dashboard-page.breakdown-dashboard .metrics-grid .metric-card--accent {
-  border-color: var(--theme-primary-border);
-  background: var(--theme-primary-soft);
+.dashboard-metric:not(:first-child) {
+  border-inline-start: 1px solid var(--theme-line);
 }
 
-.nv-dashboard-page.breakdown-dashboard .metrics-grid .metric-icon {
-  background: var(--theme-primary-soft);
+.dashboard-metric--accent {
+  background: var(--theme-surface-soft);
+}
+
+.dashboard-metric--accent :is(.metric-label, .metric-value) {
   color: var(--theme-primary-dark);
 }
 
-.breakdown-dashboard .metric-label {
+.dashboard-metrics .metric-top {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.dashboard-metrics .metric-label {
+  font-weight: 650;
   font-size: .8125rem;
+  letter-spacing: normal;
+  line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.dashboard-metrics .metric-value {
+  font-size: clamp(1.4rem, 3.2cqi, 2.1rem);
+  font-weight: 750;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.breakdown-dashboard .header-actions .btn:hover:not(:disabled) {
+  transform: none;
 }
 
 .nv-dashboard-page.breakdown-dashboard .section-block {
   margin-bottom: clamp(22px, 3cqi, 32px);
+}
+
+.breakdown-dashboard .section-block:not(.activity-section) {
+  padding-block-start: clamp(18px, 2.5cqi, 30px);
+  border-block-start: 1px solid var(--theme-line);
 }
 
 .nv-dashboard-page.breakdown-dashboard .section-block:last-child {
@@ -365,21 +343,15 @@
 }
 
 @container stats-breakdown (max-width: 720px) {
-  .nv-dashboard-page.breakdown-dashboard .metrics-grid {
+  .dashboard-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-@container stats-breakdown (max-width: 345px) {
-  .nv-dashboard-page.breakdown-dashboard .metrics-grid {
-    gap: 8px;
+  .dashboard-metric:nth-child(odd) {
+    border-inline-start: 0;
   }
-
-  .nv-dashboard-page.breakdown-dashboard .metrics-grid .metric-card {
-    padding: 10px;
+  .dashboard-metric:nth-child(n + 3) {
+    border-block-start: 1px solid var(--theme-line);
   }
-
-  .breakdown-dashboard .metric-top { gap: 6px; }
 }
 
 @container stats-breakdown (max-width: 510px) {

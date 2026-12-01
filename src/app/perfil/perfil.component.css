@@ -103,331 +103,75 @@
 
 }
 
-.profile-heading {
-
-  padding:
-
-    4px
-
-    2px
-
-    0;
-
-}
-
-/* =========================================================
-
-   BREADCRUMB
-
-========================================================= */
-
-.breadcrumb {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 7px;
-
-  margin-bottom: 16px;
-
-  color: var(--muted-light);
-
-  font-size: 11px;
-
-  font-weight: 700;
-
-}
-
-.breadcrumb span {
-
-  color: #cbd5e1;
-
-}
-
-/* =========================================================
-
-   IDENTITY
-
-========================================================= */
-
 .identity-row {
-
   display: flex;
-
   align-items: center;
-
-  gap: 16px;
-
+  gap: clamp(10px, 2.2cqi, 20px);
+  min-width: 0;
 }
 
 .profile-avatar {
-
-  position: relative;
-
-  width: 58px;
-
-  height: 58px;
-
-  flex: 0 0 auto;
-
   display: grid;
-
   place-items: center;
-
-  border:
-
-    1px solid
-
-    var(--purple-border);
-
-  border-radius: 17px;
-
-  background: var(--purple-soft);
-
+  flex: 0 0 clamp(42px, 6cqi, 60px);
+  aspect-ratio: 1;
+  align-self: flex-start;
+  border: 1px solid #d4baf26b;
+  border-radius: var(--theme-radius-card);
+  background: #f3e9ff;
   color: var(--purple);
-
-  font-size: 19px;
-
-  font-weight: 800;
-
-  box-shadow:
-
-    0 1px 2px
-
-    rgba(15, 23, 42, 0.025);
-
-}
-
-.profile-avatar::after {
-
-  content: "";
-
-  position: absolute;
-
-  right: -2px;
-
-  bottom: -2px;
-
-  width: 11px;
-
-  height: 11px;
-
-  border:
-
-    3px solid
-
-    var(--bg);
-
-  border-radius: 50%;
-
-  background:
-
-    var(--green-light);
-
+  font-size: clamp(1.125rem, 2.5cqi, 1.5rem);
+  font-weight: 740;
 }
 
 .identity-copy {
-
-  min-width: 0;
-
   flex: 1;
-
+  min-width: 0;
 }
 
-.identity-top {
-
+.identity-top,
+.identity-badges {
   display: flex;
-
   align-items: center;
-
   flex-wrap: wrap;
-
-  gap: 11px;
-
+  gap: 6px 10px;
+  min-width: 0;
 }
 
 .identity-top h1 {
-
-  margin: 0;
-
-  color: #fff;
-
-  font-size: var(--theme-title-size);
-
-  line-height: 1.08;
-
-  letter-spacing:
-
-    -0.045em;
-
-  font-weight: 750;
-
+  overflow-wrap: anywhere;
 }
 
-.identity-copy > p {
-
-  max-width: 650px;
-
-  margin:
-
-    7px
-
-    0
-
-    0;
-
-  color: var(--muted);
-
-  font-size: 12.5px;
-
-  line-height: 1.55;
-
-}
-
-/* =========================================================
-
-   BADGES
-
-========================================================= */
-
-.identity-badges {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 6px;
-
-}
-
-.role-badge {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  min-height: 22px;
-
-  padding:
-
-    3px
-
-    7px;
-
-  border:
-
-    1px solid
-
-    var(--purple-border);
-
-  border-radius:
-
-    var(--radius-pill);
-
-  background:
-
-    var(--purple-soft);
-
-  color:
-
-    var(--purple);
-
-  font-size: 8px;
-
-  font-weight: 800;
-
-  letter-spacing:
-
-    0.05em;
-
-  text-transform:
-
-    uppercase;
-
+.role-badge,
+.account-state {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #efe4fb;
+  color: #3a215d;
+  font-size: .75rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 .account-state {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  gap: 5px;
-
-  padding: 3px 7px;
-  border-radius: var(--radius-pill);
-  background: var(--theme-surface-soft);
-
-  color: var(--muted);
-
-  font-size: 9px;
-
-  font-weight: 680;
-
-}
-
-.account-state .state-dot {
-
-  width: 5px;
-
-  height: 5px;
-
-  border-radius: 50%;
-
-  background: #cbd5e1;
-
+  background: #fee6d3;
+  color: #733c14;
 }
 
 .account-state.active {
-
   background: var(--theme-success-soft);
   color: var(--theme-success);
-
 }
-
-.account-state.active .state-dot {
-
-  background:
-
-    var(--green-light);
-
-}
-
-/* =========================================================
-
-   IDENTITY META
-
-========================================================= */
 
 .identity-meta {
-
   display: flex;
-
-  align-items: center;
-
   flex-wrap: wrap;
-
-  gap: 8px;
-
-  margin-top: 9px;
-
-  color: var(--muted-light);
-
-  font-size: 9.5px;
-
-}
-
-.meta-divider {
-
-  width: 3px;
-
-  height: 3px;
-
-  border-radius: 50%;
-
-  background: #cbd5e1;
-
+  gap: 5px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
 }
 
 /* =========================================================
@@ -1027,113 +771,31 @@ background .15s ease;
 ========================================================= */
 
 .section-actions {
-
   display: flex;
-
   align-items: center;
-
-  justify-content: space-between;
-
-  gap: 18px;
-
-  margin:
-
-    20px
-
-    -21px
-
-    -20px;
-
-  padding:
-
-    13px
-
-    21px;
-
-  border-top:
-
-    1px solid
-
-    var(--line);
-
-  background:
-
-    var(--surface-soft);
-
-}
-
-.save-hint {
-
-  color:
-
-    var(--muted-light);
-
-  font-size: 9px;
-
+  justify-content: flex-end;
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
 }
 
 .primary-button {
-
-  min-height: 38px;
-
   display: inline-flex;
-
   align-items: center;
-
   justify-content: center;
-
   gap: 7px;
-
-  padding:
-
-    0
-
-    13px;
-
+  min-height: var(--theme-control-height, 44px);
+  padding: 7px 13px;
   border: 0;
-
-  border-radius:
-
-    var(--radius-control);
-
+  border-radius: var(--radius-control);
   background: var(--theme-primary);
-
   color: #fff;
-
+  font: 720 .875rem/1.35 var(--theme-font);
   cursor: pointer;
-
-  font-family:
-
-    inherit;
-
-  font-size: 10.5px;
-
-  font-weight: 720;
-
-  transition:
-
-    transform .15s ease,
-
-    box-shadow .15s ease,
-
-background .15s ease;
-
 }
 
 .primary-button:hover:not(:disabled) {
-
-  transform:
-
-    translateY(-1px);
-
   background: var(--theme-primary-dark);
-
-  box-shadow:
-
-    0 7px 18px
-
-    rgba(15,23,42,.12);
-
 }
 
 .primary-button:disabled {
@@ -1309,109 +971,35 @@ background .15s ease;
 ========================================================= */
 
 .security-actions {
-
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
-  gap: 18px;
-
-  margin:
-
-    4px
-
-    -21px
-
-    -20px;
-
-  padding:
-
-    13px
-
-    21px;
-
-  border-top:
-
-    1px solid
-
-    var(--line);
-
-  background:
-
-    var(--surface-soft);
-
+  gap: 12px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
 }
 
 .security-actions > span {
-
   max-width: 390px;
-
-  color:
-
-    var(--muted-light);
-
-  font-size: 9px;
-
+  color: var(--muted);
+  font-size: .8125rem;
   line-height: 1.45;
-
 }
 
 .security-button {
-
-  min-height: 37px;
-
-  flex: 0 0 auto;
-
   display: inline-flex;
-
   align-items: center;
-
   justify-content: center;
-
+  flex: 0 0 auto;
   gap: 7px;
-
-  padding:
-
-    0
-
-    12px;
-
-  border:
-
-    1px solid
-
-    var(--line-strong);
-
-  border-radius:
-
-    var(--radius-control);
-
-  background: #fff;
-
-  color:
-
-    var(--text-soft);
-
+  min-height: var(--theme-control-height, 44px);
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--theme-surface);
+  color: var(--text-soft);
+  font: 700 .875rem/1.35 var(--theme-font);
   cursor: pointer;
-
-  font-family:
-
-    inherit;
-
-  font-size: 10px;
-
-  font-weight: 700;
-
-  transition:
-
-background .15s ease,
-
-    border-color .15s ease,
-
-    color .15s ease;
-
 }
 
 .security-button:hover:not(:disabled) {
@@ -1940,24 +1528,10 @@ background .15s ease,
 
 }
 
-.account-summary h3 {
-
-  margin:
-
-    3px
-
-    0
-
-    13px;
-
-  color:
-
-    var(--text);
-
-  font-size: 12px;
-
-  font-weight: 720;
-
+.account-summary h2 {
+  margin: 0 0 6px;
+  font: 730 var(--theme-section-title, 1.125rem)/1.3 var(--theme-font);
+  letter-spacing: -.025em;
 }
 
 .account-summary-list {
@@ -2183,55 +1757,13 @@ background .15s ease,
 ========================================================= */
 
 @container profile-page (max-width: 600px) {
-
-
-
-  .identity-row {
-
-    align-items:
-
-      flex-start;
-
-  }
-
-  .profile-avatar {
-
-    width: 50px;
-
-    height: 50px;
-
-    border-radius: 14px;
-
-    font-size: 16px;
-
-  }
-
   .identity-top {
-
-    align-items:
-
-      flex-start;
-
-    flex-direction:
-
-      column;
-
-    gap: 7px;
-
-  }
-
-  .identity-top h1 {
-
-    font-size: var(--theme-title-size);
-
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .side-column {
-
-    grid-template-columns:
-
-      minmax(0, 1fr);
-
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2282,85 +1814,8 @@ background .15s ease,
 ========================================================= */
 
 @container profile-page (max-width: 400px) {
-
-
-
-  .identity-row {
-
-    gap: 11px;
-
-  }
-
-  .profile-avatar {
-
-    width: 44px;
-
-    height: 44px;
-
-    border-radius: 12px;
-
-  }
-
-  .identity-top h1 {
-
-    font-size: var(--theme-title-size);
-
-  }
-
   .identity-meta {
-
-    align-items:
-
-      flex-start;
-
-    flex-direction:
-
-      column;
-
-    gap: 4px;
-
-  }
-
-  .identity-meta .meta-divider {
-
-    display: none;
-
-  }
-
-  .section-header {
-
-    padding:
-
-      17px;
-
-  }
-
-  .section-body {
-
-    padding:
-
-      17px;
-
-  }
-
-  .section-actions,
-
-  .security-actions {
-
-    margin:
-
-      18px
-
-      -17px
-
-      -17px;
-
-    padding:
-
-      13px
-
-      17px;
-
+    flex-direction: column;
   }
 
   .readonly-label {
@@ -2861,6 +2316,49 @@ background .15s ease,
   .billing-dialog-footer { padding: 11px 16px; }
 }
 
-.identity-meta > span {
+.profile-layout {
+  gap: clamp(20px, 2.65cqi, 32px);
+}
+
+.main-column {
+  gap: clamp(20px, 2.65cqi, 32px);
+}
+
+.section-card .section-header {
+  padding: 0 0 13px;
+}
+
+.section-header h2 {
+  font-size: var(--theme-section-title, 1.125rem);
+}
+
+.section-header p,
+.field label {
+  font-size: .875rem;
+}
+
+.field-help,
+.field-error {
+  font-size: .8125rem;
+}
+
+.section-card .section-body {
+  padding: 16px 0;
+}
+
+.account-summary-list :is(span, strong),
+.profile-help :is(strong, p) {
+  font-size: .8125rem;
+}
+
+.account-summary-list strong {
+  white-space: normal;
   overflow-wrap: anywhere;
+}
+
+@container profile-page (min-width: 791px) {
+  .side-column {
+    padding-inline-start: clamp(14px, 2.2cqi, 24px);
+    border-inline-start: 1px solid var(--line);
+  }
 }

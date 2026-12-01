@@ -4,8 +4,6 @@
     <div class="page-header-main">
 
       <div class="page-heading">
-
-        <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
         <h1>Gestión de usuarios</h1>
 
         <p>
@@ -21,17 +19,15 @@
   <nav class="admin-tabs" aria-label="Secciones del administrador">
     <button type="button" class="admin-tab"
       [class.is-active]="activeTab === 'sistema'"
-      [attr.aria-selected]="activeTab === 'sistema'"
+      [attr.aria-pressed]="activeTab === 'sistema'"
       (click)="setTab('sistema')">
-      <mat-icon>manage_accounts</mat-icon>
       <span>Usuarios del sistema</span>
       <span class="tab-count">{{ appUsers.length }}</span>
     </button>
     <button type="button" class="admin-tab"
       [class.is-active]="activeTab === 'x'"
-      [attr.aria-selected]="activeTab === 'x'"
+      [attr.aria-pressed]="activeTab === 'x'"
       (click)="setTab('x')">
-      <mat-icon>alternate_email</mat-icon>
       <span>Cuentas de X</span>
       <span class="tab-count">{{ users.length }}</span>
     </button>
@@ -45,17 +41,8 @@
         <div class="panel-header">
 
           <div class="panel-heading">
-
-            <div class="panel-icon violet">
-              <mat-icon>person_add</mat-icon>
-            </div>
-
             <div>
               <h2>Nuevo usuario</h2>
-
-              <p>
-                Crea una cuenta con acceso a NetVora.
-              </p>
             </div>
 
           </div>
@@ -274,7 +261,6 @@
       <section class="nv-quiet-surface panel system-users-panel">
         <div class="panel-header">
           <div class="panel-heading">
-            <div class="panel-icon blue"><mat-icon>group</mat-icon></div>
             <div>
               <h2>Usuarios del sistema</h2>
               <p>Accesos, roles y finalización de suscripciones.</p>
@@ -538,10 +524,6 @@
 
   <div class="panel-header">
     <div class="panel-heading">
-      <div class="panel-icon blue">
-        <mat-icon>outgoing_mail</mat-icon>
-      </div>
-
       <div>
         <h3>Enviar correo</h3>
         <p>
@@ -676,11 +658,6 @@
         <div class="panel-header">
 
           <div class="panel-heading">
-
-            <div class="panel-icon emerald">
-              <mat-icon>workspace_premium</mat-icon>
-            </div>
-
             <div>
               <h2>Asignar suscripción</h2>
 
@@ -922,11 +899,6 @@
         <div class="panel-header">
 
           <div class="panel-heading">
-
-            <div class="panel-icon">
-              <mat-icon>travel_explore</mat-icon>
-            </div>
-
             <div>
               <h2>Agregar fuente de X</h2>
 
@@ -1199,11 +1171,6 @@
         <div class="panel-header">
 
           <div class="panel-heading">
-
-            <div class="panel-icon blue">
-              <mat-icon>group</mat-icon>
-            </div>
-
             <div>
 
               <h2>Fuentes registradas</h2>

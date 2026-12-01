@@ -17,14 +17,6 @@
   padding: 12px 0;
 }
 
-.evidence-controls {
-  margin: 12px 0;
-  padding: 14px;
-  border: 1px solid var(--theme-line);
-  border-radius: var(--theme-radius-card);
-  background: var(--theme-surface-soft);
-}
-
 .evidence-toolbar label {
   display: grid;
   gap: 4px;
@@ -34,14 +26,10 @@
   font-weight: 650;
 }
 
-.evidence-controls {
-  align-items: flex-end;
-}
-
 button,
 select {
   max-width: 100%;
-  min-height: 38px;
+  min-height: 40px;
   padding: 6px 10px;
   border: 1px solid var(--theme-line-strong);
   border-radius: var(--theme-radius-small);
@@ -66,7 +54,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.evidence-panel,
+.evidence-results,
 .evidence-scroll {
   margin: 12px 0;
   padding: clamp(12px, 2vw, 20px);
@@ -76,7 +64,7 @@ button:disabled {
   box-shadow: var(--theme-shadow);
 }
 
-.evidence-panel [role="alert"],
+.evidence-results [role="alert"],
 :host > [role="alert"] {
   padding: 10px;
   border-radius: var(--theme-radius-small);
@@ -109,21 +97,18 @@ p {
   margin: 12px 0;
   padding: 12px;
   border-radius: var(--theme-radius-small);
-  background: var(--theme-primary-soft);
+  background: var(--theme-surface-soft);
 }
 
 .evidence-rankings {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 12px;
+  gap: 18px;
   margin: 12px 0;
 }
 
 .evidence-rankings > div {
   min-width: 0;
-  padding: 12px;
-  border: 1px solid var(--theme-line);
-  border-radius: var(--theme-radius-small);
 }
 
 .evidence-rankings button {
@@ -132,7 +117,9 @@ p {
   align-items: center;
   gap: 8px;
   width: 100%;
-  margin-top: 6px;
+  border: 0;
+  border-block-start: 1px solid var(--theme-line);
+  border-radius: 0;
   text-align: left;
   overflow-wrap: anywhere;
 }
@@ -141,6 +128,18 @@ p {
   display: grid;
   justify-items: end;
   text-align: right;
+}
+
+.evidence-open {
+  border-color: var(--theme-primary);
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+.evidence-open:hover:not(:disabled) {
+  border-color: var(--theme-primary-dark);
+  background: var(--theme-primary-dark);
+  color: #fff;
 }
 
 .evidence-rank-metric small {

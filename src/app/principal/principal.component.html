@@ -1,30 +1,49 @@
 <main class="nv-page topic-page home-page" aria-labelledby="home-title">
-  <header class="nv-banner topic-hero home-header">
-    <div>
-      <img class="nv-wordmark home-wordmark" src="logo2.png" width="138" height="28" alt="NetVora">
-      <h1 id="home-title">Panorama informativo</h1>
-      <ul *ngIf="todayLabel || users.length" class="home-scope" aria-label="Cobertura del resumen">
-        <li *ngIf="todayLabel">
-          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-          <time [attr.datetime]="todayLabel">{{ formatSummaryDate(todayLabel) }}</time>
-        </li>
-        <li *ngIf="users.length">
-          <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
-          {{ users.length | number }} {{ users.length === 1 ? 'medio monitoreado' : 'medios monitoreados' }}
-        </li>
-      </ul>
+  <header class="home-header">
+    <div class="nv-banner topic-hero home-masthead">
+      <div>
+        <h1 id="home-title">Panorama informativo</h1>
+        <ul *ngIf="todayLabel || users.length" class="home-scope" aria-label="Cobertura del resumen">
+          <li *ngIf="todayLabel">
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+            <time [attr.datetime]="todayLabel">{{ formatSummaryDate(todayLabel) }}</time>
+          </li>
+          <li *ngIf="users.length">
+            <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
+            {{ users.length | number }} {{ users.length === 1 ? 'medio monitoreado' : 'medios monitoreados' }}
+          </li>
+        </ul>
+      </div>
+      <nav class="home-actions" aria-label="Accesos desde Inicio">
+        <a class="topic-hero-link explore-link" routerLink="/explorar-topicos">
+          Explorar tópicos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a *ngIf="radarOverview?.watches" class="topic-hero-link" routerLink="/radar">
+          Radar
+          <span *ngIf="radarOverview?.pending as pending" class="radar-pending">
+            {{ pending | number }} {{ pending === 1 ? 'pendiente' : 'pendientes' }}
+          </span>
+        </a>
+      </nav>
     </div>
-    <nav class="home-actions" aria-label="Accesos desde Inicio">
-      <a class="topic-hero-link explore-link" routerLink="/explorar-topicos">
-        Explorar tópicos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-      </a>
-      <a *ngIf="radarOverview?.watches" class="topic-hero-link" routerLink="/radar">
-        Radar
-        <span *ngIf="radarOverview?.pending as pending" class="radar-pending">
-          {{ pending | number }} {{ pending === 1 ? 'pendiente' : 'pendientes' }}
-        </span>
-      </a>
-    </nav>
+
+    <ul *ngIf="!cargando && !error && users.length" class="home-kpis" aria-label="Indicadores de hoy">
+      <li class="kpi">
+        <span class="kpi-label">Publicaciones analizadas</span>
+        <strong class="kpi-value">{{ stats.totalHoy | number }}</strong>
+      </li>
+      <li>
+        <a class="kpi kpi-link" routerLink="/explorar-topicos" [queryParams]="newTopicParams">
+          <span class="kpi-label">Nuevos temas</span>
+          <strong class="kpi-value">{{ nuevosTopicosHoy | number }}</strong>
+          <i class="fa-solid fa-arrow-right kpi-arrow" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="kpi">
+        <span class="kpi-label">Categoría más activa</span>
+        <strong class="kpi-value kpi-text">{{ stats.categoriaTop === '—' ? 'Sin datos' : stats.categoriaTop }}</strong>
+      </li>
+    </ul>
   </header>
 
   <div *ngIf="cargando" class="nv-loading-state" role="status">Cargando el resumen…</div>
@@ -43,44 +62,16 @@
   </section>
 
   <ng-container *ngIf="!cargando && !error && users.length">
-    <ul class="summary-grid" aria-label="Indicadores de hoy">
-      <li class="topic-surface summary-card">
-        <i class="summary-icon fa-regular fa-file-lines" aria-hidden="true"></i>
-        <div>
-          <span class="summary-label">Publicaciones analizadas</span>
-          <strong class="summary-value">{{ stats.totalHoy | number }}</strong>
-        </div>
-      </li>
-      <li>
-        <a class="topic-surface summary-card summary-link" routerLink="/explorar-topicos" [queryParams]="newTopicParams">
-          <i class="summary-icon fa-solid fa-hashtag" aria-hidden="true"></i>
-          <div>
-            <span class="summary-label">Nuevos temas</span>
-            <strong class="summary-value">{{ nuevosTopicosHoy | number }}</strong>
-          </div>
-          <i class="fa-solid fa-arrow-right row-arrow" aria-hidden="true"></i>
-        </a>
-      </li>
-      <li class="topic-surface summary-card">
-        <i class="summary-icon fa-solid fa-layer-group" aria-hidden="true"></i>
-        <div>
-          <span class="summary-label">Categoría más activa</span>
-          <strong class="summary-value category-value">{{ stats.categoriaTop || 'Sin datos' }}</strong>
-        </div>
-      </li>
-    </ul>
-
     <div class="overview-grid">
-      <section class="topic-surface home-panel featured-panel" aria-labelledby="featured-title">
-        <h2 id="featured-title">Tema más publicado hoy</h2>
+      <section class="home-panel featured-panel" aria-labelledby="featured-title">
+        <h2 id="featured-title" class="panel-title">Tema más publicado hoy</h2>
         <ng-container *ngIf="temaPrincipal as topic; else noFeaturedTopic">
           <h3>{{ topic.topic_name }}</h3>
-          <p class="featured-count">
-            <strong>{{ topic.tweets_hoy | number }}</strong> {{ topic.tweets_hoy === 1 ? 'publicación hoy' : 'publicaciones hoy' }}
-            <span aria-hidden="true">·</span>
-            <span>{{ topic.tweets_ayer | number }} ayer</span>
-          </p>
-          <a class="topic-action" [routerLink]="['/topics', topic.topic_id]" [queryParams]="topicDetailParams(todayLabel)"
+          <dl class="featured-counts">
+            <div><dt>Publicaciones hoy</dt><dd>{{ topic.tweets_hoy | number }}</dd></div>
+            <div><dt>Publicaciones ayer</dt><dd>{{ topic.tweets_ayer | number }}</dd></div>
+          </dl>
+          <a class="home-text-action" [routerLink]="['/topics', topic.topic_id]" [queryParams]="topicDetailParams(todayLabel)"
              [state]="{ topic_id: topic.topic_id, topic_name: topic.topic_name }">
             Ver publicaciones del tema <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
@@ -90,8 +81,8 @@
         </ng-template>
       </section>
 
-      <section class="topic-surface home-panel sentiment-panel" aria-labelledby="sentiment-title">
-        <h2 id="sentiment-title">Tono de las publicaciones</h2>
+      <section class="home-panel sentiment-panel" aria-labelledby="sentiment-title">
+        <h2 id="sentiment-title" class="panel-title">Tono de las publicaciones</h2>
         <ng-container *ngIf="totalSentimientos; else noSentiment">
           <p class="panel-note">{{ totalSentimientos | number }} {{ totalSentimientos === 1 ? 'publicación clasificada' : 'publicaciones clasificadas' }}</p>
           <div class="sentiment-bar" aria-hidden="true">
@@ -110,14 +101,11 @@
       </section>
     </div>
 
-    <app-ai-summary *ngIf="(selectedDay?.fecha || todayLabel) as day"
-      [scope]="{ type: 'GENERAL', start_date: day, end_date: day }"></app-ai-summary>
-
-    <section class="topic-surface home-panel activity-panel" aria-labelledby="activity-title">
+    <section class="home-panel activity-panel" aria-labelledby="activity-title">
       <header class="panel-heading">
         <div>
-          <h2 id="activity-title">Actividad de los últimos 7 días</h2>
-          <p *ngIf="activity.length" class="panel-note">Selecciona un día para ver sus temas y publicaciones.</p>
+          <h2 id="activity-title" class="panel-title">Actividad de los últimos 7 días</h2>
+          <p *ngIf="activity.length" class="panel-note">Selecciona un día para ver sus temas, publicaciones y resumen.</p>
         </div>
         <div *ngIf="activity.length" class="activity-total">
           <strong>{{ activityTotal | number }}</strong>
@@ -126,7 +114,7 @@
       </header>
 
       <div *ngIf="activity.length; else noActivity" class="activity-body">
-        <div class="activity-chart" role="group" aria-label="Publicaciones por día">
+        <div class="home-activity-chart" [style.--activity-days]="activity.length" role="group" aria-label="Publicaciones por día">
           <button *ngFor="let day of activity" type="button" class="activity-day"
             [attr.aria-pressed]="day === selectedDay"
             [attr.aria-label]="formatActivityDate(day.fecha) + ', ' + (day.total | number) +
@@ -136,13 +124,13 @@
             <span class="activity-track" aria-hidden="true">
               <span class="activity-bar" [style.height.%]="day.total / activityScale * 100"></span>
             </span>
-            <span class="activity-date">{{ day.parcial ? 'Hoy' : (day.fecha | date:'dd/MM':'UTC') }}</span>
+            <time class="activity-date" [attr.datetime]="day.fecha">{{ day.parcial ? 'Hoy' : (day.fecha | date:'dd/MM':'UTC') }}</time>
           </button>
         </div>
 
         <div *ngIf="selectedDay as day" class="activity-detail">
           <div aria-live="polite" aria-atomic="true">
-            <h3>{{ formatActivityDate(day.fecha) }}</h3>
+            <h3><time [attr.datetime]="day.fecha">{{ formatActivityDate(day.fecha) }}</time></h3>
             <p class="panel-note">
               {{ day.total | number }} {{ day.total === 1 ? 'publicación' : 'publicaciones' }}
               <span *ngIf="day.parcial"> · conteo parcial</span>
@@ -197,10 +185,13 @@
       </section>
     </section>
 
+    <app-ai-summary *ngIf="(selectedDay?.fecha || todayLabel) as day" class="home-summary"
+      [scope]="{ type: 'GENERAL', start_date: day, end_date: day }"></app-ai-summary>
+
     <div class="details-grid">
-      <section class="topic-surface home-panel topics-panel" aria-labelledby="topics-title">
+      <section class="home-panel topics-panel" aria-labelledby="topics-title">
         <header class="panel-heading">
-          <h2 id="topics-title">Temas con más publicaciones</h2>
+          <h2 id="topics-title" class="panel-title">Temas con más publicaciones</h2>
           <div class="period-selector" role="group" aria-label="Período de los temas">
             <button type="button" [attr.aria-pressed]="activeTopicTab === 'dia'" (click)="cambiarTabTopicos('dia')">Hoy</button>
             <button type="button" [attr.aria-pressed]="activeTopicTab === 'semana'" (click)="cambiarTabTopicos('semana')">Esta semana</button>
@@ -208,8 +199,8 @@
         </header>
         <p *ngIf="topicsActivos.length" class="panel-note period-note">
           {{ activeTopicTab === 'dia'
-            ? 'El conteo de hoy sigue en curso. Se compara con el total de ayer.'
-            : 'La semana en curso se compara con la semana anterior completa.' }}
+            ? 'Hoy (en curso) frente al total de ayer.'
+            : 'Esta semana (en curso) frente a la semana pasada completa.' }}
         </p>
 
         <ol *ngIf="topicsActivos.length; else noTopics" id="home-topic-list" class="topic-list">
@@ -250,8 +241,8 @@
       </section>
 
       <div class="detail-aside">
-        <section class="topic-surface home-panel changes-panel" aria-labelledby="changes-title">
-          <h2 id="changes-title">Mayores cambios frente a ayer</h2>
+        <section class="home-panel changes-panel" aria-labelledby="changes-title">
+          <h2 id="changes-title" class="panel-title">Mayores cambios frente a ayer</h2>
           <ul *ngIf="insights.length; else noChanges" class="changes-list">
             <li *ngFor="let insight of insights; trackBy: trackByIndex">
               <a [routerLink]="['/topics', insight.topic.topic_id]" [queryParams]="topicDetailParams(todayLabel)"
@@ -272,8 +263,8 @@
           </ng-template>
         </section>
 
-        <section class="topic-surface home-panel entities-panel" aria-labelledby="entities-title">
-          <h2 id="entities-title">Entidades más mencionadas</h2>
+        <section class="home-panel entities-panel" aria-labelledby="entities-title">
+          <h2 id="entities-title" class="panel-title">Entidades más mencionadas</h2>
           <ul *ngIf="topEntidades.length; else noEntities" class="entity-list">
             <li *ngFor="let entity of topEntidades; trackBy: trackByIndex">
               <div class="entity-label">

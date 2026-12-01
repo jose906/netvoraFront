@@ -5,76 +5,26 @@
   ====================================================== -->
 
   <header class="profile-header nv-page-heading nv-banner">
-
-    <div class="profile-heading">
-      <img class="nv-wordmark" src="logo2.png" width="118" height="24" alt="NetVora">
-
-      <div class="identity-row">
-
-        <div class="profile-avatar">
-          {{
-            (profile.displayName || profile.email || 'N')
-              .charAt(0)
-              .toUpperCase()
-          }}
-        </div>
-
-        <div class="identity-copy nv-banner-meta">
-
-          <div class="identity-top">
-
-            <h1>
-              {{ profile.displayName || 'Mi perfil' }}
-            </h1>
-
-            <div class="identity-badges">
-
-              <span class="role-badge">
-                {{ role || 'Usuario' }}
-              </span>
-
-              <span
-                class="account-state"
-                [class.active]="
-                  !estadoUser ||
-                  estadoUser.toLowerCase() === 'activo'
-                "
-              >
-                <span class="state-dot"></span>
-
-                {{
-                  estadoUser || 'Activo'
-                }}
-              </span>
-
-            </div>
-
-          </div>
-
-          <p>
-            Datos personales, suscripción y seguridad.
-          </p>
-
-          <div class="identity-meta nv-banner-meta">
-
-            <span>
-              {{ profile.email || 'Sin correo registrado' }}
-            </span>
-
-            <span class="meta-divider"></span>
-
-            <span>
-              {{ profile.org || 'Cuenta NetVora' }}
-            </span>
-
-          </div>
-
-        </div>
-
+    <div class="identity-row">
+      <div class="profile-avatar" aria-hidden="true">
+        {{ (profile.displayName || profile.email || 'N').charAt(0).toUpperCase() }}
       </div>
-
+      <div class="identity-copy">
+        <div class="identity-top">
+          <h1>{{ profile.displayName || 'Mi perfil' }}</h1>
+          <div class="identity-badges">
+            <span class="role-badge">{{ role || 'Usuario' }}</span>
+            <span class="account-state" [class.active]="!estadoUser || estadoUser.toLowerCase() === 'activo'">
+              {{ estadoUser || 'Activo' }}
+            </span>
+          </div>
+        </div>
+        <ul class="identity-meta nv-banner-meta" aria-label="Datos de la cuenta">
+          <li>{{ profile.email || 'Sin correo registrado' }}</li>
+          <li *ngIf="profile.org">{{ profile.org }}</li>
+        </ul>
+      </div>
     </div>
-
   </header>
 
 
@@ -130,10 +80,6 @@
             <h2>
               Información personal
             </h2>
-
-            <p>
-              Esta información identifica tu cuenta dentro de NetVora.
-            </p>
 
           </div>
 
@@ -310,10 +256,6 @@
           <!-- ACTION -->
 
           <div class="section-actions">
-
-            <span class="save-hint">
-              Los cambios solo afectan la información de tu perfil.
-            </span>
 
             <button [class.is-loading]="loading.profile" [attr.aria-busy]="loading.profile"
               type="button"
@@ -956,13 +898,7 @@
 
       <section class="account-summary">
 
-        <span class="summary-kicker">
-          Cuenta
-        </span>
-
-        <h3>
-          Acceso a NetVora
-        </h3>
+        <h2>Acceso a NetVora</h2>
 
         <div class="account-summary-list">
 
@@ -984,7 +920,7 @@
               Estado
             </span>
 
-            <strong class="active-text">
+            <strong [class.active-text]="!estadoUser || estadoUser.toLowerCase() === 'activo'">
               {{ estadoUser || 'Activo' }}
             </strong>
 

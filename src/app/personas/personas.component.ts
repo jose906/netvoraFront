@@ -45,7 +45,7 @@ interface PulseData {
 @Component({
   selector: 'app-personas',
   templateUrl: './personas.component.html',
-  styleUrl: '../utils/stance-feed.css'
+  styleUrls: ['../utils/stance-feed.css', '../utils/coverage-layout.css']
 })
 export class PersonasComponent extends StancePublicaciones implements OnInit {
 

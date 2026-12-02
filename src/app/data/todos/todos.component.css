@@ -1,7 +1,6 @@
 
 :host {
   display: block;
-  --bg: var(--theme-bg);
   --surface: var(--theme-surface);
   --surface-soft: var(--theme-surface-soft);
   --text: var(--theme-text);
@@ -18,7 +17,6 @@
   --red-soft: var(--theme-danger-soft);
   --neutral-soft: rgba(100,116,139,.08);
   --radius: var(--theme-radius-card);
-  background: var(--bg);
   color: var(--text);
   font-family: var(--theme-font);
 }

@@ -17,7 +17,6 @@
     max(var(--login-page-gutter), env(safe-area-inset-right))
     max(var(--login-page-gutter), env(safe-area-inset-bottom))
     max(var(--login-page-gutter), env(safe-area-inset-left));
-  background: linear-gradient(155deg, var(--theme-surface-soft), var(--theme-surface) 72%);
 }
 
 .login-card {

@@ -7,7 +7,6 @@
   --crm-line: var(--theme-line);
   display: block;
   font-family: var(--theme-font);
-  background: var(--theme-bg);
   color: var(--crm-ink);
 }
 :host *, :host *::before, :host *::after { box-sizing: border-box; }

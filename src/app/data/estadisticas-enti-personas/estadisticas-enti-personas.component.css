@@ -1,7 +1,7 @@
 
 /* NETVORA — PERSONAS Y ENTIDADES */
 
-:host { display: block; --bg: var(--theme-bg); --surface: var(--theme-surface); --surface-soft: var(--theme-surface-soft); --text: var(--theme-text); --text-soft: var(--theme-text-soft); --muted: var(--theme-muted); --line: var(--theme-line); --line-strong: var(--theme-line-strong); --accent: var(--theme-primary); --accent-soft: var(--theme-primary-soft); --accent-soft-2: rgba(109, 40, 217, 0.12); --green: var(--theme-success); --green-soft: var(--theme-success-soft); --red: var(--theme-danger); --red-soft: var(--theme-danger-soft); --neutral-soft: rgba(100, 116, 139, 0.08); --radius: var(--theme-radius-card); background: var(--bg); color: var(--text); font-family: var(--theme-font); }
+:host { display: block; --surface: var(--theme-surface); --surface-soft: var(--theme-surface-soft); --text: var(--theme-text); --text-soft: var(--theme-text-soft); --muted: var(--theme-muted); --line: var(--theme-line); --line-strong: var(--theme-line-strong); --accent: var(--theme-primary); --accent-soft: var(--theme-primary-soft); --accent-soft-2: rgba(109, 40, 217, 0.12); --green: var(--theme-success); --green-soft: var(--theme-success-soft); --red: var(--theme-danger); --red-soft: var(--theme-danger-soft); --neutral-soft: rgba(100, 116, 139, 0.08); --radius: var(--theme-radius-card); color: var(--text); font-family: var(--theme-font); }
 :host, :host * { box-sizing: border-box; }
 
 /* CONTENEDOR Y HEADER */

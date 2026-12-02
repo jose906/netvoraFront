@@ -26,14 +26,12 @@ app-menu {
   min-block-size: 0;
   overflow: auto;
   overscroll-behavior-y: contain;
-  background: var(--theme-bg);
 }
 
 .login-wrapper {
   display: flex;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--theme-surface);
 }
 
 .sub-warning {

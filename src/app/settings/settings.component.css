@@ -1,7 +1,6 @@
 :host {
   display: block;
 
-  --bg: var(--theme-bg);
   --surface: var(--theme-surface);
 
   --text: var(--theme-text);
@@ -29,8 +28,6 @@
   --radius-pill: 999px;
 
   color: var(--text);
-
-  background: var(--bg);
 
   font-family: var(--theme-font);
 }

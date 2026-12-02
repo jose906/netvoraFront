@@ -2,8 +2,6 @@
 
   display: block;
 
-  --bg: var(--theme-bg);
-
   --surface: var(--theme-surface);
 
   --surface-soft: var(--theme-surface-soft);
@@ -55,18 +53,6 @@
   --radius-control: var(--theme-radius-small);
 
   --radius-pill: 999px;
-
-  background:
-
-    linear-gradient(
-
-      180deg,
-
-      #fafbfc 0,
-
-      var(--bg) 280px
-
-    );
 
   color: var(--text);
 

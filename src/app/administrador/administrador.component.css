@@ -451,6 +451,11 @@ input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; opacit
   padding: 13px 14px; resize: vertical;
   line-height: 1.65; white-space: pre-wrap;
 }
+.admin-mail-check {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--nv-muted); font-size: 12px; cursor: pointer;
+}
+.admin-mail-check input { width: 17px; height: 17px; margin: 0; }
 .admin-email-panel .subscription-message {
   width: 100%; padding: 11px 13px;
   color: #465a7d; background: #f1f5ff; border: 1px solid #dfe7fb;

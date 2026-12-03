@@ -205,8 +205,13 @@
             <textarea class="crm-input crm-textarea" id="crmMailMessage" rows="5" maxlength="10000" aria-describedby="crmMailAyuda"
               [(ngModel)]="mensajeCorreo" (ngModelChange)="borradorEditado()" [disabled]="revisandoCorreo || enviando"></textarea>
             <p id="crmMailAyuda" class="crm-help">Podés usar <code ngNonBindable>{{nombre}}</code>, <code ngNonBindable>{{organizacion}}</code>,
-              <code ngNonBindable>{{cargo}}</code> y <code ngNonBindable>{{contexto}}</code>. Se agrega el saludo y la firma al enviar.</p>
+              <code ngNonBindable>{{cargo}}</code> y <code ngNonBindable>{{contexto}}</code>. La firma se agrega al enviar.</p>
           </div>
+          <label class="crm-check">
+            <input type="checkbox" [(ngModel)]="incluirSaludoCorreo" (ngModelChange)="borradorEditado()"
+              [disabled]="revisandoCorreo || enviando" />
+            Incluir saludo automático
+          </label>
           <p *ngIf="revisandoCorreo" class="crm-help" role="status">Preparando la vista previa…</p>
           <section *ngIf="vistaCorreo as vista" aria-label="Vista previa del correo">
             <p class="crm-audience" *ngIf="vista.destinatarios.length; else sinPendientes">{{ vista.destinatarios.length }} {{ vista.destinatarios.length === 1 ? 'destinatario' : 'destinatarios' }} · Texto plano · ventas&#64;netvora.org</p>

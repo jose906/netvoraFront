@@ -86,6 +86,7 @@ subscriptionHistoryError = '';
 mailTipo = 'renovacion';
 mailAsunto = '';
 mailMensaje = '';
+mailIncluirSaludo = true;
 mailSending = false;
 mailStatus = '';
 mailError = false;
@@ -196,7 +197,8 @@ mailError = false;
       {
         tipo: this.mailTipo,
         asunto: this.mailAsunto,
-        mensaje: this.mailMensaje
+        mensaje: this.mailMensaje,
+        incluir_saludo: this.mailIncluirSaludo
       }
     ).subscribe({
       next: (response) => {
@@ -449,6 +451,7 @@ toggleAppUserDetails(userId: number): void {
 
   // Abrir usuario seleccionado.
   this.expandedAppUserId = userId;
+  this.mailIncluirSaludo = true;
 
   this.loadSubscriptionHistory(userId);
 }

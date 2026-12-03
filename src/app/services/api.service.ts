@@ -483,6 +483,7 @@ sendAdminUserEmail(
     tipo: string;
     asunto: string;
     mensaje: string;
+    incluir_saludo: boolean;
   }
 ) {
   // Reemplazar this.baseUrl por la propiedad

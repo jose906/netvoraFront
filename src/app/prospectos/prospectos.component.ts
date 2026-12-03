@@ -57,6 +57,7 @@ export class ProspectosComponent implements OnInit {
   tipoCorreo: TipoCorreoProspecto = 'presentacion';
   asuntoCorreo = '';
   mensajeCorreo = '';
+  incluirSaludoCorreo = true;
   revisandoCorreo = false;
   vistaCorreo: VistaCorreoProspectos | null = null;
   errorCorreo = '';
@@ -248,6 +249,7 @@ export class ProspectosComponent implements OnInit {
     this.aviso = '';
     this.progresoCorreo = null;
     this.detenerLote = false;
+    this.incluirSaludoCorreo = true;
     this.cambiarTipoCorreo('presentacion');
   }
 
@@ -281,7 +283,10 @@ export class ProspectosComponent implements OnInit {
       this.errorCorreo = 'Completá el asunto y el mensaje.';
       return;
     }
-    const borrador: BorradorProspecto = { tipo: this.tipoCorreo };
+    const borrador: BorradorProspecto = {
+      tipo: this.tipoCorreo,
+      incluir_saludo: this.incluirSaludoCorreo
+    };
     if (!usarPlantilla) {
       borrador.asunto = this.asuntoCorreo;
       borrador.mensaje = this.mensajeCorreo;

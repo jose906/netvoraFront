@@ -64,14 +64,19 @@ describe('ProspectosComponent', () => {
 
   it('uses reviewed recipients across pages and skips contacts already sent concurrently', fakeAsync(() => {
     const vista: VistaCorreoProspectos = {
-      borrador: { tipo: 'presentacion', asunto: 'Hola', mensaje: '{{contexto}}' },
+      borrador: { tipo: 'presentacion', asunto: 'Seguimiento', mensaje: '{{contexto}}', incluir_saludo: true },
       destinatarios: [
         { id: 4, email: 'ana@example.com' }, { id: 42, email: 'luz@example.com' }, { id: 90, email: 'bea@example.com' }
       ],
-      muestras: [{ email: 'ana@example.com', asunto: 'Hola', mensaje: 'Hola, Ana:\n\nEjemplo.' }],
+      muestras: [{ email: 'ana@example.com', asunto: 'Seguimiento', mensaje: 'Hola, Ana:\n\nEjemplo.' }],
       omitidos: 0
     };
-    const vistaCorreo = jasmine.createSpy('vistaCorreo').and.returnValue(of(vista));
+    const vistaSinSaludo: VistaCorreoProspectos = {
+      ...vista,
+      borrador: { ...vista.borrador, incluir_saludo: false },
+      muestras: [{ ...vista.muestras[0], mensaje: 'Ejemplo.' }]
+    };
+    const vistaCorreo = jasmine.createSpy('vistaCorreo').and.returnValues(of(vista), of(vistaSinSaludo));
     const enviarCorreo = jasmine.createSpy('enviarCorreo').and.returnValues(
       of({ ok: true, seguimiento_guardado: true }),
       throwError(() => ({ status: 409, error: { error: 'Este contacto ya recibió un correo' } })),
@@ -81,16 +86,23 @@ describe('ProspectosComponent', () => {
     const componente = fixture.componentInstance;
     componente.abrirCorreo();
     fixture.detectChanges();
+    tick();
     expect(fixture.nativeElement.querySelector('[aria-label="Vista previa del correo"]').textContent).toContain('Hola, Ana:');
-    componente.borradorEditado();
+    const incluirSaludo: HTMLInputElement = fixture.nativeElement.querySelector('[role="dialog"] input[type="checkbox"]');
+    expect(incluirSaludo.checked).toBeTrue();
+    incluirSaludo.click();
+    expect(componente.vistaCorreo).toBeNull();
     void componente.enviarCorreo();
     expect(enviarCorreo).not.toHaveBeenCalled();
 
     componente.revisarCorreo();
+    expect(vistaCorreo).toHaveBeenCalledWith(vistaSinSaludo.borrador, undefined);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[aria-label="Vista previa del correo"]').textContent).not.toContain('Hola, Ana:');
     void componente.enviarCorreo();
     tick(1400);
     expect(enviarCorreo.calls.allArgs()).toEqual(vista.destinatarios.map(destino => [destino.id, {
-      ...vista.borrador, solo_pendientes: true, email_esperado: destino.email
+      ...vistaSinSaludo.borrador, solo_pendientes: true, email_esperado: destino.email
     }]));
     expect(componente.progresoCorreo).toEqual({ total: 3, procesados: 3, enviados: 2, omitidos: 1, revisar: 0 });
     expect(componente.enviando).toBeFalse();
@@ -98,7 +110,7 @@ describe('ProspectosComponent', () => {
 
   it('pauses the batch on a Gmail limit and leaves the rest pending', fakeAsync(() => {
     const vistaCorreo = jasmine.createSpy('vistaCorreo').and.returnValue(of({
-      borrador: { tipo: 'presentacion', asunto: 'Hola', mensaje: 'Ejemplo' },
+      borrador: { tipo: 'presentacion', asunto: 'Hola', mensaje: 'Ejemplo', incluir_saludo: true },
       destinatarios: [{ id: 1, email: 'ana@example.com' }, { id: 2, email: 'luz@example.com' }],
       muestras: [], omitidos: 0
     }));
@@ -115,7 +127,7 @@ describe('ProspectosComponent', () => {
     expect(componente.enviando).toBeFalse();
 
     componente.volverARevisarPendientes();
-    expect(vistaCorreo).toHaveBeenCalledWith({ tipo: 'presentacion', asunto: 'Hola', mensaje: 'Ejemplo' }, undefined);
+    expect(vistaCorreo).toHaveBeenCalledWith({ tipo: 'presentacion', asunto: 'Hola', mensaje: 'Ejemplo', incluir_saludo: true }, undefined);
     expect(enviarCorreo).toHaveBeenCalledTimes(1);
   }));
 

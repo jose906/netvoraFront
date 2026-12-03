@@ -65,6 +65,7 @@ export interface BorradorProspecto {
   tipo: TipoCorreoProspecto;
   asunto?: string;
   mensaje?: string;
+  incluir_saludo?: boolean;
 }
 
 export interface VistaCorreoProspectos {

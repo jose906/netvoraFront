@@ -604,6 +604,11 @@
       </div>
     </ng-container>
 
+    <label class="admin-mail-check">
+      <input type="checkbox" [(ngModel)]="mailIncluirSaludo" [disabled]="mailSending" />
+      Incluir saludo automático
+    </label>
+
     <div
       *ngIf="mailStatus"
       class="subscription-message"
